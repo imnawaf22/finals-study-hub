@@ -76,15 +76,15 @@ function todayV(){const l=subs(),up=l.filter(s=>left(s.date)>=0),q=QUOTES[new Da
   <section class="card tmr" id="tmr">${timerH()}</section></div>
   <section class="cds" aria-label="العد التنازلي">${l.map(s=>{const p=prog(s.id),n=left(s.date);return `<a class="card cd ${n<0?'past':''}" href="#subjects-${esc(s.id)}" style="${cv(s.color)}"><div class="cdh"><span class="bdg">${esc(s.code.replace(/\d+/,''))||'•'}<small>${esc((s.code.match(/\d+/)||[''])[0])}</small></span><div><strong>${esc(s.name||s.code)}</strong><span class="sm">${fmt(s.date)}</span></div></div><b class="cdl">${lbl(n)}</b><div class="meter"><i style="width:${p.p}%"></i></div><div class="row sp sm"><span>${p.t?`${p.n} من ${p.t} مهمة`:'ما فيه مهام بعد'}</span><span>${p.p}%</span></div></a>`}).join('')}</section>
   <section class="card adm" id="adm" ${owner?'':'hidden'}>${owner?admin():''}</section>`}
-function timerH(){const l=subs(),sid=T.sub,tl=sid?tasksOf(sid).filter(t=>!done()[t.id]):[],started=T.run||T.acc>0;
+function timerH(){const l=subs(),sid=T.sub,started=T.run||T.acc>0;
   return `<h2>Focus Timer</h2><div class="row pre">${Object.entries(PRE).map(([k,[, ,t]])=>`<button class="b g" data-pre="${k}" aria-pressed="${T.pre===k}" ${started?'disabled':''}>${t}</button>`).join('')}</div>
   ${T.pre==='c'?`<div class="row sm"><label class="row">تركيز <input id="t-cf" type="number" min="1" max="240" value="${T.cf}" ${started?'disabled':''}> د</label><label class="row">استراحة <input id="t-cb" type="number" min="1" max="60" value="${T.cb}" ${started?'disabled':''}> د</label></div>`:''}
   <div class="tmg"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="10"/><circle id="tm-ring" cx="60" cy="60" r="52" fill="none" stroke="${T.mode==='focus'?'#a01f3c':'#e8853a'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" transform="rotate(-90 60 60)"/></svg><div class="rt"><b id="tm-time" role="timer">--:--</b><span id="tm-state" class="sm"></span></div></div>
   <div class="tmf"><label>المادة<select id="t-sub"><option value="">بدون تحديد</option>${l.map(s=>`<option value="${esc(s.id)}" ${s.id===sid?'selected':''}>${esc(s.code)}${s.name?' · '+esc(s.name):''}</option>`).join('')}</select></label>
-  <label>المهمة (اختياري)<select id="t-task"><option value="">بدون تحديد</option>${tl.map(t=>`<option value="${esc(t.id)}" ${t.id===T.task?'selected':''}>${esc(taskName(t.id))}</option>`).join('')}</select></label></div></div>
+  <label>المهمة (اختياري)<select id="t-task"><option value="">بدون تحديد</option>${sid?cards(sid).map(c=>{const l=c.tasks.filter(t=>!done()[t.id]);return l.length?`<optgroup label="${esc(c.t)}">${l.map(t=>`<option value="${esc(t.id)}" ${t.id===T.task?'selected':''}>${esc(taskName(t.id))}</option>`).join('')}</optgroup>`:''}).join(''):''}</select></label></div></div>
   <div class="row" id="tm-btns"></div><p class="sm mut">جلسة التركيز ما تشيك المهمة لحالها، التشييك قرارك.</p>`}
 function findTask(id){for(const s of subs())for(const c of cards(s.id))for(const t of c.tasks)if(t.id===id)return{c,t};return null}
-function taskName(id){const f=findTask(id);if(!f)return '';const{c,t}=f,n=c.t.match(/^(\d+)\./)?.[1],sh=c.mine?'':n?'Ch '+n:(c.t.match(/^Ch \d+/)?.[0]||c.t);return t.t+(sh?' · '+sh:'')}
+function taskName(id){const f=findTask(id);if(!f)return '';const{c,t}=f,n=c.t.match(/^(\d+)\./)?.[1],sh=c.mine?'':c.t.replace(/^\d+\.\s*/,'').replace(/^Ch \d+:\s*/,'');return t.t+(sh?' · '+sh:'')}
 function startUrl(){if(T.task){const f=findTask(T.task);if(f)return f.t.url||''}if(T.sub){const d=done(),t=tasksOf(T.sub).find(x=>!d[x.id]&&x.url);return t?.url||subs().find(s=>s.id===T.sub)?.links?.[0]?.[1]||''}return ''}
 function paintMini(){const m=document.getElementById('mini');if(!m)return;const on=H.hidden&&(T.run||T.acc>0);m.hidden=!on;if(!on)return;const r=remain();m.querySelector('b').textContent=`${pad(Math.floor(r/60))}:${pad(r%60)}`;m.querySelector('span').textContent=T.mode==='focus'?(T.run?'تركيز':'متوقف'):'استراحة'}
 function paintTimer(soft){const e=$h('#tm-time');if(!e)return;const r=remain(),f=T.mode==='focus';e.textContent=`${pad(Math.floor(r/60))}:${pad(r%60)}`;$h('#tm-ring').setAttribute('stroke-dashoffset',(326.7*(1-r/T.dur)).toFixed(1));
@@ -95,7 +95,7 @@ function paintTimer(soft){const e=$h('#tm-time');if(!e)return;const r=remain(),f
 function subjectsV(){const l=subs(),id=location.hash.slice(10),s=l.find(x=>x.id===id)||l[0];if(!s)return '<p>ما فيه مواد.</p>';const p=prog(s.id),n=left(s.date),d=done(),notes=D('notes').n||{};
   return `<nav class="tabs sbt" aria-label="المواد">${l.map(x=>`<a href="#subjects-${esc(x.id)}" style="${cv(x.color)}" ${x.id===s.id?'aria-current="page"':''}>${esc(x.code)}</a>`).join('')}</nav>
   <section class="card hue sh" style="${cv(s.color)}"><div><h1>${esc(s.name||s.code)}</h1><p><span dir="ltr">${esc(s.code)}</span> · الاختبار ${fmt(s.date)} · ${lbl(n)}</p>${s.links?.length?`<div class="row">${s.links.map(([t,u],i)=>`<a class="b ${i?'g':'p'}" href="${esc(u)}" ${u[0]==='#'?'':'target="_blank" rel="noopener"'}>${esc(t)}</a>`).join('')}</div>`:''}</div><b class="pc">${p.p}%</b><div class="meter" style="grid-column:1/-1"><i style="width:${p.p}%"></i></div></section>
-  <section class="chs2">${cards(s.id).map(c=>{const n2=c.tasks.filter(t=>d[t.id]).length,key=s.id+':'+c.id;return `<article class="card chc" style="${cv(s.color)}"><div class="row sp sm"><span>${esc(c.sub||'')}</span><span>${n2} من ${c.tasks.length}</span></div><h3>${esc(c.t)}</h3><div class="meter"><i style="width:${c.tasks.length?n2/c.tasks.length*100:0}%"></i></div>
+  <section class="chs2">${cards(s.id).map(c=>{const n2=c.tasks.filter(t=>d[t.id]).length,key=s.id+':'+c.id;return `<article class="card chc ${c.tasks.length&&n2===c.tasks.length?'fin':''}" style="${cv(s.color)}"><div class="row sp sm"><span>${esc(c.sub||'')}</span>${c.tasks.length&&n2===c.tasks.length?'<span class="hmk ok">✓ خلصته</span>':`<span>${n2} من ${c.tasks.length} · ${c.tasks.length?Math.round(n2/c.tasks.length*100):0}%</span>`}</div><h3>${esc(c.t)}</h3><div class="meter"><i style="width:${c.tasks.length?n2/c.tasks.length*100:0}%"></i></div>
    <div class="tks">${c.tasks.map(t=>`<label class="tk"><input type="checkbox" data-tk="${esc(t.id)}" ${d[t.id]?'checked':''}><span>${esc(t.t)}</span><small dir="ltr">${esc(t.tag)}</small>${c.mine?`<button class="x" data-del="${esc(t.id)}" aria-label="احذف المهمة">×</button>`:''}</label>`).join('')||'<p class="sm mut">ما عندك مهام هنا. أضف أول مهمة.</p>'}</div>
    ${c.mine?`<form class="row add" data-add="${esc(s.id)}"><input type="text" maxlength="120" placeholder="مهمة جديدة" aria-label="مهمة جديدة" id="add-${esc(s.id)}"><button class="b p">أضف</button></form>`:`<div class="row">${c.url?`<a class="b p" href="${esc(c.url)}">افتح الصفحة</a>`:''}<button class="b" data-focus="${esc(key)}">ركّز عليه</button></div>`}
    <details><summary class="sm">ملاحظاتي</summary><textarea data-note="${esc(key)}" rows="3" aria-label="ملاحظاتي">${esc(notes[key]||'')}</textarea></details></article>`}).join('')}</section>`}
@@ -153,7 +153,20 @@ H.addEventListener('submit',e=>{const f=e.target;e.preventDefault();
 const msg=t=>{const m=document.getElementById('amsg');if(m)m.textContent=t};
 async function sput(id,v){if(!db)return msg('الحفظ ما يشتغل هنا.');try{await db.collection('subjects').doc(id).set(v)}catch(e){msg('ما انحفظ. جرّب مرة ثانية.')}}
 
+/* ---------- progress inside lesson and bank pages ---------- */
+const cardP=(sid,cid)=>{const c=cards(sid).find(x=>x.id===cid);if(!c)return null;const d=done(),n=c.tasks.filter(t=>d[t.id]).length;return{c,n,t:c.tasks.length,p:c.tasks.length?Math.round(n/c.tasks.length*100):0}};
+function progBox(sid,cid){const r=cardP(sid,cid);if(!r)return '';const{c,n,t,p}=r,d=done(),fin=t&&n===t;
+  return `<section class="card hp ${fin?'fin':''}"><div class="row sp"><h2>Your Progress</h2><b class="hpc">${p}%</b></div><div class="meter"><i style="width:${p}%"></i></div>
+  ${fin?'<p class="hpd">✓ خلصت هذا الدرس، كفو عليك!</p>':`<p class="sm">أنجزت ${n} من ${t}. شيّك على اللي خلصته:</p>`}
+  <div class="tks">${c.tasks.map(x=>`<label class="tk"><input type="checkbox" data-htk="${esc(x.id)}" ${d[x.id]?'checked':''}><span>${esc(x.t)}</span><small dir="ltr">${esc(x.tag)}</small></label>`).join('')}</div>
+  <p class="sm mut">الكويز وأسئلة البنك يتشيّكون لحالهم لما تجاوب كل أسئلتها.</p></section>`}
+function markH(sid,cid,short){const r=cardP(sid,cid);if(!r)return '';const fin=r.t&&r.n===r.t;return short?(fin?'<span class="hmk ok" aria-label="خلصته">✓</span>':''):`<span class="hmk ${fin?'ok':''}">${fin?'✓ خلصته':r.p+'%'}</span>`}
+function fillP(){document.querySelectorAll('[data-hprog],[data-hmark]').forEach(el=>{const[k,v]=el.dataset.hprog?['p',el.dataset.hprog]:['m',el.dataset.hmark],[sid,cid]=v.split(':'),h=k==='p'?progBox(sid,cid):markH(sid,cid,el.dataset.short);if(el._h!==h){el._h=h;el.innerHTML=h}})}
+window.HubTasks={set(id,on=true){if(!Save.ready)return;const d=done();if(!!d[id]===on)return;const n={...d};if(on)n[id]=Date.now();else delete n[id];Save.put('tasks',{done:n});if(on)toast('أحسنت! مهمة خلصت، ووردة المادة كبرت.')},fill:fillP};
+new MutationObserver(()=>fillP()).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.htk&&!H.contains(t))HubTasks.set(t.dataset.htk,t.checked)});
+
 /* ---------- start ---------- */
-route();Save.start('hub',()=>draw());
+route();Save.start('hub',()=>{draw();fillP()});
 (async()=>{try{db=await window.claude?.use?.('db');const u=db&&await window.claude.use('user');owner=!!(await u?.isOwner?.());if(db)db.collection('subjects').onSnapshot(s=>{extra=s.docs.map(d=>({id:d.id,...d.data()}));draw()},()=>{});draw()}catch(e){}})();
 }
