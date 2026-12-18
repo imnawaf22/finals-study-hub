@@ -16,12 +16,12 @@ function subs(){const m=new Map(SUBS.map(s=>[s.id,{...s}]));for(const x of extra
   return[...m.values()].filter(s=>isDay(s.date)).sort((a,b)=>(left(a.date)<0)-(left(b.date)<0)||a.date.localeCompare(b.date))}
 const ENGT={6:'Definition Paragraphs',7:'Cause and Effect',8:'Comparison and Contrast',9:'From Paragraph to Essay',10:'Opinion Essays'};
 const CARDS={
- cs2103:()=>[...CH.map((c,i)=>({id:c.id,t:`${i+1}. ${c.t}`,sub:c.lec,url:'#cs2103-'+c.id,tasks:[['s','ذاكر الشرح والأمثلة','Study'],['q','حل كويز الشابتر','Quiz'],['b','حل أسئلة الشابتر في البنك','Bank'],...(c.e?[['e','حل تمارين الدكتور','Exercises']]:[])]})),
-   {id:'final',t:'Final Review',sub:'Revision 1, 2 & 3',url:'#cs2103bank-exam',tasks:[['m','اختبار تجريبي من 40 سؤال','Mock'],['w','راجع الأسئلة اللي غلطت فيها','Review']]}],
- eng213:()=>[...[6,7,8,9,10].map(n=>({id:'ch'+n,t:`Ch ${n}: ${ENGT[n]}`,sub:'Chapter '+n,url:'#eng213-ch'+n,tasks:[['r','اقرأ ملخص القواعد','Rules'],['q','حل أسئلة الشابتر (12)','MCQ']]})),
-   {id:'partb',t:'Part B & Mock Exam',sub:'Written + full exam',url:'#eng213-partb',tasks:[['p','حل الأسئلة المقالية (20 جزء)','Essay'],['m','اختبار كامل من 60 سؤال','Mock']]}]};
+ cs2103:()=>[...CH.map((c,i)=>({id:c.id,t:`${i+1}. ${c.t}`,sub:c.lec,url:'#cs2103-'+c.id,tasks:[['s','ذاكر الشرح والأمثلة','Study'],['q','حل كويز الشابتر','Quiz'],['b','حل أسئلة الشابتر في البنك','Bank','#cs2103bank-'+c.id],...(c.e?[['e','حل تمارين الدكتور','Exercises']]:[])]})),
+   {id:'final',t:'Final Review',sub:'Revision 1, 2 & 3',url:'#cs2103bank-exam',tasks:[['m','اختبار تجريبي من 40 سؤال','Mock'],['w','راجع الأسئلة اللي غلطت فيها','Review','#cs2103bank']]}],
+ eng213:()=>[...[6,7,8,9,10].map(n=>({id:'ch'+n,t:`Ch ${n}: ${ENGT[n]}`,sub:'Chapter '+n,url:'#eng213-ch'+n,tasks:[['r','اقرأ ملخص القواعد','Rules','#eng213-rules'],['q','حل أسئلة الشابتر (12)','MCQ']]})),
+   {id:'partb',t:'Part B & Mock Exam',sub:'Written + full exam',url:'#eng213-partb',tasks:[['p','حل الأسئلة المقالية (20 جزء)','Essay'],['m','اختبار كامل من 60 سؤال','Mock','#eng213-exam']]}]};
 const D=k=>Save.d[k]||{},done=()=>D('tasks').done||{},custom=()=>(D('custom').list||[]).filter(x=>x&&typeof x.t==='string');
-function cards(sid){const cs=(CARDS[sid]?.()||[]).map(c=>({...c,tasks:c.tasks.map(([k,t,tag])=>({id:`${sid}:${c.id}:${k}`,t,tag}))}));
+function cards(sid){const cs=(CARDS[sid]?.()||[]).map(c=>({...c,tasks:c.tasks.map(([k,t,tag,u])=>({id:`${sid}:${c.id}:${k}`,t,tag,url:u||c.url}))}));
   cs.push({id:'mine',t:'My Tasks',sub:'مهامك الخاصة',mine:1,tasks:custom().filter(x=>x.sub===sid).map(x=>({id:x.id,t:x.t,tag:'Mine'}))});return cs}
 const tasksOf=sid=>cards(sid).flatMap(c=>c.tasks),prog=sid=>{const l=tasksOf(sid),d=done();const n=l.filter(t=>d[t.id]).length;return{n,t:l.length,p:l.length?Math.round(n/l.length*100):0}};
 
@@ -41,7 +41,7 @@ function chime(){if(!snd)return;try{const a=new(window.AudioContext||window.webk
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,4500)}
 function endFocus(full){const m=Math.floor(Math.min(elapsed(),T.dur*1000)/60000);if(T.mode==='focus'&&m>=1){addLog(m,T.sub,T.task);toast(full?`أحسنت! ${mins(m)} تركيز، وردتك كبرت. خذ استراحة.`:`انحفظت ${mins(m)} تركيز.`)}else if(!full&&T.mode==='focus')toast('أقل من دقيقة، ما انحسبت.');
   T.mode=full&&T.mode==='focus'?'break':'focus';T.run=false;T.acc=0;T.dur=durOf(T.mode);saveT();paintTimer()}
-function tick(){if(T.run&&remain()<=0){chime();if(T.mode==='focus')endFocus(true);else{T.mode='focus';T.run=false;T.acc=0;T.dur=durOf('focus');saveT();toast('خلصت الاستراحة. جاهز للجلسة الجاية؟');paintTimer()}}else paintTimer(true)}
+function tick(){paintMini();if(T.run&&remain()<=0){chime();if(T.mode==='focus')endFocus(true);else{T.mode='focus';T.run=false;T.acc=0;T.dur=durOf('focus');saveT();toast('خلصت الاستراحة. جاهز للجلسة الجاية؟');paintTimer()}}else paintTimer(true)}
 setInterval(tick,1000);
 
 /* ---------- garden scene ---------- */
@@ -83,7 +83,10 @@ function timerH(){const l=subs(),sid=T.sub,tl=sid?tasksOf(sid).filter(t=>!done()
   <div class="tmf"><label>المادة<select id="t-sub"><option value="">بدون تحديد</option>${l.map(s=>`<option value="${esc(s.id)}" ${s.id===sid?'selected':''}>${esc(s.code)}${s.name?' · '+esc(s.name):''}</option>`).join('')}</select></label>
   <label>المهمة (اختياري)<select id="t-task"><option value="">بدون تحديد</option>${tl.map(t=>`<option value="${esc(t.id)}" ${t.id===T.task?'selected':''}>${esc(taskName(t.id))}</option>`).join('')}</select></label></div></div>
   <div class="row" id="tm-btns"></div><p class="sm mut">جلسة التركيز ما تشيك المهمة لحالها، التشييك قرارك.</p>`}
-function taskName(id){for(const s of subs())for(const c of cards(s.id))for(const t of c.tasks)if(t.id===id)return(c.mine?'':c.t.replace(/^\d+\.\s*/,'')+' · ')+t.t;return ''}
+function findTask(id){for(const s of subs())for(const c of cards(s.id))for(const t of c.tasks)if(t.id===id)return{c,t};return null}
+function taskName(id){const f=findTask(id);if(!f)return '';const{c,t}=f,n=c.t.match(/^(\d+)\./)?.[1],sh=c.mine?'':n?'Ch '+n:(c.t.match(/^Ch \d+/)?.[0]||c.t);return t.t+(sh?' · '+sh:'')}
+function startUrl(){if(T.task){const f=findTask(T.task);if(f)return f.t.url||''}if(T.sub){const d=done(),t=tasksOf(T.sub).find(x=>!d[x.id]&&x.url);return t?.url||subs().find(s=>s.id===T.sub)?.links?.[0]?.[1]||''}return ''}
+function paintMini(){const m=document.getElementById('mini');if(!m)return;const on=H.hidden&&(T.run||T.acc>0);m.hidden=!on;if(!on)return;const r=remain();m.querySelector('b').textContent=`${pad(Math.floor(r/60))}:${pad(r%60)}`;m.querySelector('span').textContent=T.mode==='focus'?(T.run?'تركيز':'متوقف'):'استراحة'}
 function paintTimer(soft){const e=$h('#tm-time');if(!e)return;const r=remain(),f=T.mode==='focus';e.textContent=`${pad(Math.floor(r/60))}:${pad(r%60)}`;$h('#tm-ring').setAttribute('stroke-dashoffset',(326.7*(1-r/T.dur)).toFixed(1));
   $h('#tm-state').textContent=f?(T.run?'وقت التركيز':T.acc?'متوقف':'جاهز'):(T.run?'وقت الاستراحة':'استراحة');document.title=T.run?`${e.textContent} · ${f?'تركيز':'استراحة'}`:'Finals Study Hub';
   const b=f?(T.run?[['pause','إيقاف مؤقت','p'],['stop','إنهاء الجلسة','']]:T.acc?[['go','كمّل','p'],['stop','إنهاء الجلسة','']]:[['go','ابدأ التركيز','p']]):(T.run?[['skip','تخطَّ الاستراحة','']]:[['go','ابدأ الاستراحة','p'],['skip','جلسة جديدة','']]);
@@ -119,13 +122,13 @@ const typing=()=>{const a=document.activeElement;return a&&H.contains(a)&&(a.tag
 function draw(force){if(H.hidden)return;if(!force&&typing()){pend=true;return}pend=false;const v=view(),y=scrollY,same=cur===v+location.hash;cur=v+location.hash;
   $h('#hv').innerHTML=nav(v)+(v==='subjects'?subjectsV():v==='focus'?focusV():todayV());if(same)scrollTo(0,y);paintTimer();const s=$h('#hsv');if(s)s.textContent=Save.text()}
 H.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!typing())draw()},50));
-function route(){const on=!['#cs2103','#cs2103bank','#eng213'].some(p=>location.hash===p||location.hash.startsWith(p+'-'));H.hidden=!on;if(on){const nv=view()+location.hash;if(cur.split('#')[0]!==nv.split('#')[0])scrollTo(0,0);cur='';draw(true)}}
+function route(){setTimeout(paintMini,0);const on=!['#cs2103','#cs2103bank','#eng213'].some(p=>location.hash===p||location.hash.startsWith(p+'-'));H.hidden=!on;if(on){const nv=view()+location.hash;if(cur.split('#')[0]!==nv.split('#')[0])scrollTo(0,0);cur='';draw(true)}}
 addEventListener('hashchange',route);
 
 /* ---------- events ---------- */
 const put=(k,v)=>{if(!Save.ready)return toast('لحظة، نحمّل تقدّمك.');Save.put(k,v)};
 H.addEventListener('click',e=>{const t=e.target;let b;
-  if(b=t.closest('[data-tm]')){const k=b.dataset.tm;if(k==='go'){if(!T.acc&&!T.run)T.dur=durOf(T.mode);T.run=true;T.res=Date.now()}else if(k==='pause'){T.acc=elapsed();T.run=false}else if(k==='stop')return endFocus(false);else if(k==='skip'){T.mode='focus';T.run=false;T.acc=0;T.dur=durOf('focus')}saveT();paintTimer();return}
+  if(b=t.closest('[data-tm]')){const k=b.dataset.tm;if(k==='go'){const fresh=!T.acc&&!T.run;if(fresh)T.dur=durOf(T.mode);T.run=true;T.res=Date.now();if(fresh&&T.mode==='focus'){const u=startUrl();if(u&&u[0]==='#'){saveT();location.hash=u.slice(1);toast('المؤقت شغّال. ترجع له من الزر اللي تحت.');return}}}else if(k==='pause'){T.acc=elapsed();T.run=false}else if(k==='stop')return endFocus(false);else if(k==='skip'){T.mode='focus';T.run=false;T.acc=0;T.dur=durOf('focus')}saveT();paintTimer();return}
   if(b=t.closest('[data-pre]')){T.pre=b.dataset.pre;T.mode='focus';T.acc=0;T.run=false;T.dur=durOf('focus');saveT();$h('#tmr').innerHTML=timerH();paintTimer();return}
   if(b=t.closest('[data-snd]')){snd=!snd;st('fs:sound',snd);b.setAttribute('aria-pressed',snd);b.textContent=snd?'الصوت: شغّال':'الصوت: مقفل';if(snd)chime();return}
   if(b=t.closest('[data-focus]')){const[sid,cid]=b.dataset.focus.split(':'),c=cards(sid).find(x=>x.id===cid),nx=c?.tasks.find(x=>!done()[x.id]);T.sub=sid;T.task=nx?.id||'';saveT();location.hash='home';return}
