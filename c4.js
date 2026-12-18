@@ -1,0 +1,42 @@
+CH.push({id:'ch4',lec:'Lectures 8 & 9',t:'Linear Space & Subspace',en:'Linear Space & Subspace',c:'green',lab:'sub',
+goal:'تحفظ الخصائص العشر بالمعنى، وتثبت أو تنفي إن مجموعة subspace بثلاث خطوات ثابتة.',
+s:[
+['Euclidean Space $\\mathbb{R}^n$',[
+def(R`$\mathbb{R}^n$`,R`كل القوائم المرتبة اللي فيها $n$ رقم حقيقي: $\mathbb{R}^n=\{(a_1,\dots,a_n):a_i\in\mathbb{R}\}$`),
+R`$\mathbb{R}^2$ هو المستوى، و $\mathbb{R}^3$ هو الفراغ اللي حولنا. نجمع عنصر مع عنصر، ونضرب الرقم في كل العناصر.`,
+ex(R`$u=(2,6,-4),\;v=(-1,3,5)$. احسب $u+v,\;u-v,\;3u,\;-2v$`,[[R`$u+v=(1,9,1)$`],[R`$u-v=(3,3,-9)$`],[R`$3u=(6,18,-12)$`],[R`$-2v=(2,-6,-10)$`]])]],
+['What Is a Linear (Vector) Space?',[
+R`مجموعة $V$ غير فارغة فيها عمليتين: جمع، وضرب في رقم، وتحقق 10 شروط. الفكرة ببساطة: <b>مهما جمعت وضربت، ما تطلع برا المجموعة، والحساب يمشي طبيعي.</b>`,
+tab(['#','Condition','Name'],[['1',R`$u+v\in V$`,'Closed under addition'],['2',R`$u+v=v+u$`,'Commutative'],['3',R`$(u+v)+w=u+(v+w)$`,'Associative'],['4',R`$u+0=u$`,'Additive identity'],['5',R`$u+(-u)=0$`,'Additive inverse'],['6',R`$\alpha u\in V$`,'Closed under scalar multiplication'],['7',R`$(\alpha\beta)u=\alpha(\beta u)$`,'Associative (scalar)'],['8',R`$(\alpha+\beta)u=\alpha u+\beta u$`,'Distributive'],['9',R`$\alpha(u+v)=\alpha u+\alpha v$`,'Distributive'],['10',R`$1\cdot u=u$`,'Scalar identity']]),
+tip('احفظها كمجموعتين: 1 إلى 5 للجمع (مغلق، تبديلي، تجميعي، صفر، معكوس)، و 6 إلى 10 للضرب (مغلق، تجميعي، توزيعين، الواحد). لاحظ: ما فيه شرط اسمه commutativity of multiplication.'),
+ex(R`أثبت أن $\mathbb{R}^2$ بالجمع والضرب العاديين vector space`,[[R`خذ $u=(x_1,y_1),\,v=(x_2,y_2),\,w=(x_3,y_3)$ وأرقام $\alpha,\beta$`],[R`(1) $u+v=(x_1+x_2,\,y_1+y_2)\in\mathbb{R}^2$`],[R`(2) $(x_1+x_2,\,y_1+y_2)=(x_2+x_1,\,y_2+y_1)=v+u$`],[R`(3) الطرفين $=(x_1+x_2+x_3,\;y_1+y_2+y_3)$`],[R`(4) $u+(0,0)=u$ ، (5) $u+(-x_1,-y_1)=(0,0)$`],[R`(6) $\alpha u=(\alpha x_1,\alpha y_1)\in\mathbb{R}^2$ ، (7) $\alpha(\beta u)=(\alpha\beta x_1,\alpha\beta y_1)=(\alpha\beta)u$`],[R`(8) $(\alpha+\beta)u=(\alpha x_1+\beta x_1,\,\alpha y_1+\beta y_1)=\alpha u+\beta u$`],[R`(9) $\alpha(u+v)=(\alpha x_1+\alpha x_2,\,\alpha y_1+\alpha y_2)=\alpha u+\alpha v$ ، (10) $1\cdot u=u$`]],'تحققت العشر، إذن vector space.'),
+ex(R`أثبت أن $\mathbb{R}^2$ بالجمع العادي و $\alpha(a,b)=(\alpha a,\,b)$ <b>ليس</b> linear space`,[['نختبر الشرط 8، لأن $b$ ما تتغير مع الضرب.'],[R`اليسار: $(\alpha+\beta)(a,b)=((\alpha+\beta)a,\;b)$`],[R`اليمين: $\alpha(a,b)+\beta(a,b)=(\alpha a,b)+(\beta a,b)=((\alpha+\beta)a,\;2b)$`]],R`$b\neq2b$، الشرط 8 انكسر، إذن ليس linear space.`),
+tip('عشان تنفي، يكفي شرط واحد ينكسر. وعشان تثبت، لازم العشر كلها.')]],
+['Subspace',[
+R`مجموعة $W$ داخل $V$، وهي نفسها فضاء خطي. بدل العشر نشيّك على ثلاث بس:`,
+tab(['Step','Condition'],[['1. الصفر موجود',R`$0\in W$ (يعني $W\neq\phi$)`],['2. مغلقة على الجمع',R`$u,v\in W\Rightarrow u+v\in W$`],['3. مغلقة على الضرب',R`$\alpha\in\mathbb{R},\,u\in W\Rightarrow\alpha u\in W$`]]),
+tip('ابدأ دايم بالصفر. إذا مو موجود، خلصت: ليست subspace.'),
+ex(R`أثبت أن $X=\{(x,0):x\in\mathbb{R}\}$ subspace من $\mathbb{R}^2$`,[[R`(1) $(0,0)\in X$`],[R`(2) $(x_1,0)+(x_2,0)=(x_1+x_2,\,0)\in X$`,'باقي الثاني صفر'],[R`(3) $\alpha(x_1,0)=(\alpha x_1,\,0)\in X$`]],'نعم subspace (هو محور x). ونفس الشي محور y.'),
+ex(R`أثبت أن $W=\left\{[[a b;0 -a]]\right\}$ subspace من $M_{2\times2}$`,[[R`(1) بحط $a=b=0$: $[[0 0;0 0]]\in W$`],[R`(2) $[[a_1 b_1;0 -a_1]]+[[a_2 b_2;0 -a_2]]=[[a_1+a_2 b_1+b_2;0 -(a_1+a_2)]]\in W$`,'الشكل ما تغير'],[R`(3) $\alpha[[a_1 b_1;0 -a_1]]=[[\alpha{a_1} \alpha{b_1};0 -\alpha{a_1}]]\in W$`]],'نعم subspace.')]],
+['Examples That Are Not Subspaces',[
+ex(R`$W=\{(x,x+1)\}$`,[[R`نحط $x=0$: يطلع $(0,1)\neq(0,0)$`]],R`الصفر مو موجود، إذن ليست subspace.`),
+ex(R`$W=\{(a,b):a\neq0,\,b\neq0\}$`,[[R`$(2,3)\in W$ و $(-2,5)\in W$`],[R`مجموعهم $(0,8)\notin W$`,'لأن أول عنصر صار 0']],'مو مغلقة على الجمع، ليست subspace.'),
+ex(R`$W=\{a_0+a_1x+a_2x^2:\;a_0\text{ integer}\}\subseteq P_2$`,[[R`خذ $2+3x+\frac13x^2\in W$ واضربه في $\frac13$`],[R`يطلع $\frac23+x+\frac19x^2$ و $\frac23$ مو عدد صحيح`]],'مو مغلقة على الضرب، ليست subspace.'),
+tip('علامات سريعة إنها <b>ليست</b> subspace: شرط يساوي رقم غير الصفر ($x+y=1$)، أو $+1$، أو $\\neq$، أو $>0$، أو integer. وعلامة إنها subspace: معادلة متجانسة تساوي صفر ($2x+3y=0$).'),
+ex(R`هل $W=\{(x,y,z):x+y+z=0\}$ subspace من $\mathbb{R}^3$؟`,[[R`$(0,0,0)$: $0=0$ ✓`],[R`الجمع: $(x_1+x_2)+(y_1+y_2)+(z_1+z_2)=0+0=0$ ✓`],[R`الضرب: $\alpha(x+y+z)=\alpha\cdot0=0$ ✓`]],'نعم، مستوى يمر بنقطة الأصل.',1)]]],
+z:[
+[R`Which one must belong to every subspace?`,['$(1,1)$','the zero vector','a unit vector','$(0,1)$'],1,'أول شي نشيّك عليه.',2],
+[R`Which set is a subspace of $\mathbb{R}^2$?`,[R`$\{(x,y):y=x+2\}$`,R`$\{(x,y):y=5x\}$`,R`$\{(x,y):x\geq0\}$`,R`$\{(x,y):xy=1\}$`],1,R`خط يمر بنقطة الأصل. و $x\geq0$ ينكسر لو ضربنا في سالب.`,3],
+[R`Is $\{(a,b,1)\}$ a subspace of $\mathbb{R}^3$?`,['Yes','No, zero vector is missing','No, it is empty','Only if $a=b$'],1,R`العنصر الثالث دايم 1، فما يصير $(0,0,0)$.`,3],
+['Which is NOT a vector space axiom?',['commutativity of addition','associativity of addition','commutativity of multiplication','additive identity'],2,'ما فيه ضرب متجه في متجه أصلًا.',1],
+[R`$(\alpha+\beta)u=\alpha u+\beta u$ is called`,['commutative property','distributive property','closure','additive inverse'],1,'الشرط 8.',1],
+[R`$W=\{(x,y):x>0\}$ fails because`,[R`$-1\cdot u\notin W$`,'it has too many vectors',R`it is not in $\mathbb{R}^2$`,'addition is not commutative'],0,'نضرب في رقم سالب ونطلع برا. وكمان الصفر مو موجود.',3],
+[R`If $u=(1,2)$ and $v=(3,-1)$ then $2u-v=$`,['$(-1,5)$','$(5,3)$','$(-1,3)$','$(1,5)$'],0,'$(2-3,\\;4+1)$',0],
+[R`The set of positive integers with usual operations is not a vector space because`,['$2+3=5$','it has no zero and no additive inverses','it is infinite','multiplication is associative'],1,'وكمان $\\frac12\\cdot1$ يطلع برا المجموعة.',1]],
+e:[['Is It a Linear Space? (Slide 25)'],
+[R`(1) $V=\mathbb{R}^2$ والجمع $(x_1,x_2)+(y_1,y_2)=(x_2+y_2,\;x_1+y_1)$ والضرب عادي`,R`<b>لا.</b> الجمع مو associative: خذ $u=(1,0),\,v=w=(0,0)$: $(u+v)+w=(0,1)+(0,0)=(1,0)$ لكن $u+(v+w)=(0,1)$.`],
+[R`(2) $V=\{(x_1,0,x_3)\}$ والجمع عادي والضرب $\alpha(x_1,0,x_3)=(\alpha x_1,0,x_3)$`,R`<b>لا.</b> نفس مثال الدكتور: الشرط 8 ينكسر، لأن $(\alpha+\beta)u$ ثالثه $x_3$، بينما $\alpha u+\beta u$ ثالثه $2x_3$.`],
+[R`(3) $V=\left\{[[0 b;a c]]\right\}$ بجمع وضرب المصفوفات`,'<b>نعم.</b> الصفر موجود، والجمع والضرب يحافظون على الصفر في الزاوية، وباقي الشروط موروثة من المصفوفات.'],
+['Is It a Subspace? (Slide 39)'],
+[R`(1) $W=\left\{[[a 0;b c]]\right\}\subseteq M_{2\times2}$`,R`<b>نعم.</b> (1) المصفوفة الصفرية فيها. (2) $[[a_1+a_2 0;b_1+b_2 c_1+c_2]]\in W$. (3) $[[\alpha{a} 0;\alpha{b} \alpha{c}]]\in W$.`],
+[R`(2) $W=\{(x,y):2x+3y=0\}\subseteq\mathbb{R}^2$`,R`<b>نعم.</b> (1) $0=0$. (2) $2(x_1+x_2)+3(y_1+y_2)=0+0=0$. (3) $2(\alpha x)+3(\alpha y)=\alpha\cdot0=0$.`]]});

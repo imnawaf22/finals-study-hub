@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finals Study Hub</title>
+<meta name="claude:search" content="موقع مذاكرة للفاينل فيه كل المواد في مكان واحد: شرح مبسط للجبر الخطي بالشباتر مع كويزات، وبنوك أسئلة لمادتي الجبر الخطي والكتابة الأكاديمية بالإنجليزي مع تصحيح وشرح واختبارات تجريبية، وعدّاد لكل اختبار. كل زائر يحفظ تقدمه لنفسه. ورق مربعات وردي وبطاقات باستيل. Finals study site, course hub, question banks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;700;800&family=Marhey:wght@700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="s.css">
+<link rel="stylesheet" href="apps.css">
+<style>
+#hub{display:grid;gap:18px}.hh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center}.hh h1{font-size:clamp(32px,5vw,50px)}.next{display:grid;justify-items:center;background:#fffc;border-radius:22px;padding:12px 22px;text-align:center}.next b{font:700 44px/1.1 Marhey,"Baloo Bhaijaan 2",sans-serif;color:var(--red)}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}.sb{display:grid;gap:10px;align-content:start;background:var(--bg);color:var(--fg)}.sb h2{color:var(--fg);unicode-bidi:plaintext;text-align:right}.sb .code{font-weight:800;font-size:15px}.sb .d{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}.sb .d .chip{background:#fffc}.sb .soon{color:var(--ink);font-size:15px}.sb.past{opacity:.6}.sb .row a{flex:1 1 auto;justify-content:center}
+.adm{display:grid;gap:12px}.adm form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;align-items:end}.adm label{display:grid;gap:4px;font-size:15px}.adm input{width:100%}.mine{display:grid;gap:8px}.mine div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-bottom:1.5px solid #f0dcdf;padding:6px 0}
+@media(max-width:640px){.hh{grid-template-columns:minmax(0,1fr)}.next{justify-items:start;text-align:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="hub" hidden>
+ <section class="card hue hh" style="--bg:#fdf0c6;--fg:#a01f3c"><div><h1>Finals Study Hub</h1><p style="max-width:60ch">كل مواد الفاينل في مكان واحد. شرح مبسط، وكويز بعد كل شابتر، وبنوك أسئلة الدكتور مع التصحيح والسبب. وأي تقدّم تسويه ينحفظ لك أنت.</p></div><div class="next" id="next"></div></section>
+ <section class="subs" id="subs" aria-label="المواد"></section>
+ <section class="card adm" id="adm" hidden></section>
+ <p class="sm mut" id="hsv"></p>
+</section>
+<div id="A-la"></div><div id="A-cb"></div><div id="A-eb"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="m.js"></script>
+<script>const HUB=`<a href="#home" style="--bg:#fff;--fg:#a01f3c">Home</a>`;</script>
+<script src="ld.js"></script>
+<script src="c1.js"></script><script src="c2.js"></script><script src="c3.js"></script><script src="c4.js"></script><script src="c5.js"></script><script src="c6.js"></script><script src="c7.js"></script><script src="c8.js"></script><script src="c9.js"></script>
+<script src="labs.js"></script><script src="cq.js"></script><script src="ce.js"></script><script src="eq.js"></script>
+<script src="subjects.js"></script>
+<script src="la.js"></script><script src="cb.js"></script><script src="eb.js"></script>
+<script>
+{
+/* the hub: built-in subjects, plus any the owner adds from this page */
+const COL={blue:['#dcecfb','#17508f'],purple:['#ebe3fb','#51319c'],pink:['#fddfe9','#9c1c4c'],orange:['#fde5d0','#8f410a'],green:['#d9f1e3','#1b6243'],yellow:['#fdf0c4','#7a5300'],teal:['#d4f0ee','#0f5a5e']};
+
+const H=document.getElementById('hub'),$h=s=>H.querySelector(s);
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`},day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const left=s=>Math.round((day(s)-day(today()))/864e5),isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||''),safe=u=>/^https:\/\//.test(u||'')?u:'';
+const fmt=s=>day(s).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+let extra=[],owner=false,db=null,hs='';
+function all(){const m=new Map(SUBS.map(s=>[s.id,{...s}]));for(const x of extra){const b=m.get(x.id);if(b){if(x.hide)m.delete(x.id);else m.set(x.id,{...b,...x,links:[...(b.links||[]),...(safe(x.url)?[['Open',x.url]]:[])]})}else if(!x.hide)m.set(x.id,{...x,color:COL[x.color]?x.color:'yellow',links:safe(x.url)?[['Open',x.url]]:[]})}
+  return[...m.values()].filter(s=>isDay(s.date)).sort((a,b)=>(left(a.date)<0)-(left(b.date)<0)||a.date.localeCompare(b.date))}
+const lbl=n=>n<0?'خلص الاختبار':n===0?'الاختبار اليوم':n===1?'باقي يوم':n===2?'باقي يومين':n<=10?`باقي ${n} أيام`:`باقي ${n} يوم`;
+function draw(){const l=all(),nx=l.find(s=>left(s.date)>=0);
+  $h('#next').innerHTML=nx?`<span>أقرب اختبار</span><b>${left(nx.date)===0?'اليوم':left(nx.date)}</b><span>${left(nx.date)===0?'':left(nx.date)===1?'يوم · ':'يوم · '}<bdi>${esc(nx.code)}</bdi></span>`:'<span>خلصت الاختبارات</span>';
+  $h('#subs').innerHTML=l.map(s=>{const n=left(s.date),[bg,fg]=COL[s.color]||COL.yellow;return `<article class="card sb ${n<0?'past':''}" style="--bg:${bg};--fg:${fg}">${s.name?`<span class="code" dir="ltr" style="text-align:right">${esc(s.code)}</span>`:''}<h2>${esc(s.name||s.code)}</h2><div class="d"><span class="sm">${fmt(s.date)}</span><span class="chip">${lbl(n)}</span></div>${s.note?`<p class="sm">${esc(s.note)}</p>`:''}${s.links?.length?`<div class="row">${s.links.map(([t,u],i)=>`<a class="b ${i?'':'p'}" href="${esc(u)}" ${u[0]==='#'?'':'target="_blank" rel="noopener"'}>${esc(t)}</a>`).join('')}</div>`:'<p class="soon">المحتوى ينضاف قريب.</p>'}</article>`}).join('');
+  $h('#hsv').textContent=owner?'تشوف لوحة الإدارة لأنك صاحب الموقع، والزوار ما يشوفونها.':'';
+  const a=$h('#adm');a.hidden=!owner;if(owner){const h=admin();if(h!==hs){const f=document.activeElement?.id;hs=h;a.innerHTML=h;if(f)document.getElementById(f)?.focus()}}}
+function admin(){return `<h2>Manage Subjects</h2><p class="sm">أضف مادة أو عدّل موعد اختبار. لو كتبت نفس رمز مادة موجودة يتعدّل موعدها ورابطها. الرابط اختياري ولازم يبدأ بـ https://</p>
+  <form id="af"><label>رمز المادة<input id="a-code" required maxlength="20" dir="ltr" placeholder="CS2107"></label><label>اسم المادة بالإنجليزي<input id="a-name" maxlength="60" dir="ltr" placeholder="Data Structures"></label><label>موعد الاختبار<input id="a-date" type="date" required></label><label>رابط (اختياري)<input id="a-url" type="url" dir="ltr" placeholder="https://"></label><label>ملاحظة قصيرة<input id="a-note" maxlength="120"></label><button class="b p" type="submit">احفظ</button></form><p class="sm" id="amsg" role="status"></p>
+  ${extra.length?`<div class="mine"><h3>تعديلاتك</h3>${extra.map(x=>`<div><span><bdi>${esc(x.code||x.id)}</bdi>${x.hide?' (مخفية)':x.date?' · '+fmt(x.date):''}</span><button class="b g" data-del="${esc(x.id)}">احذف التعديل</button></div>`).join('')}</div>`:''}
+  ${SUBS.filter(s=>!extra.some(x=>x.id===s.id&&x.hide)).length?`<div class="row"><label class="row sm">إخفاء مادة: <select id="a-hide"><option value="">اختر</option>${all().map(s=>`<option value="${esc(s.id)}">${esc(s.code)}</option>`).join('')}</select></label></div>`:''}`}
+const msg=t=>{const m=document.getElementById('amsg');if(m)m.textContent=t};
+async function put(id,v){if(!db)return msg('الحفظ ما يشتغل هنا.');try{await db.collection('subjects').doc(id).set(v)}catch(e){msg('ما انحفظ. جرّب مرة ثانية.')}}
+document.addEventListener('submit',e=>{if(e.target.id!=='af')return;e.preventDefault();const g=k=>document.getElementById('a-'+k).value.trim(),code=g('code'),id=code.toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(!id)return msg('اكتب رمز المادة بالإنجليزي.');if(g('url')&&!safe(g('url')))return msg('الرابط لازم يبدأ بـ https://');
+  const b=SUBS.find(s=>s.id===id),v={code,name:g('name')||b?.name||'',date:g('date'),url:g('url'),note:g('note')||b?.note||'',color:b?.color||'yellow'};put(id,v);e.target.reset();msg(`انحفظت ${code}.`)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b&&H.contains(b)&&db)db.collection('subjects').doc(b.dataset.del).delete().catch(()=>msg('ما انحذف. جرّب مرة ثانية.'))});
+document.addEventListener('change',e=>{if(e.target.id==='a-hide'&&e.target.value){put(e.target.value,{hide:true});msg('انخفت المادة.')}});
+function route(){const on=!['#cs2103','#cs2103bank','#eng213'].some(p=>location.hash===p||location.hash.startsWith(p+'-'));H.hidden=!on;if(on){document.title='Finals Study Hub';draw();scrollTo(0,0)}}
+addEventListener('hashchange',route);route();
+(async()=>{try{db=await window.claude?.use?.('db');const u=await window.claude?.use?.('user');owner=!!(await u?.isOwner?.());
+  if(db)db.collection('subjects').onSnapshot(s=>{extra=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>typeof x==='object');if(!H.hidden)draw()},()=>{});if(!H.hidden)draw()}catch(e){}})();
+}
+</script>
+</body>
+</html>
