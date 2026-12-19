@@ -144,7 +144,7 @@ const BQ=[
 ['R3-13',7,R`The standard orthonormal basis of $\mathbb{R}^3$ is`,['$(1,1,1),(1,0,0),(0,1,0)$','$(1,0,0),(0,1,0),(0,0,1)$','$(1,1,0),(0,1,1),(1,0,1)$','$(2,0,0),(0,2,0),(0,0,2)$'],1,'(d) متعامدة لكن طولها 2.'],
 /* chapter 8 */
 ['R3-14',8,R`A function $T:V\to W$ is a linear transformation if:`,['$T(u+v)=T(u)-T(v)$ and $T(cv)=cT(v)$','$T(u+v)=T(u)+T(v)$ and $T(cv)=cT(v)$','$T(u+v)=T(u)+T(v)$ and $T(cv)=vT(c)$','$T(u+v)=vT(u)$'],1,'الشرطين الأساسيين.'],
-['R3-15',8,'If $T$ is linear and $T(3v)=6T(v)$, then:',['$T$ is linear','$T$ is not linear','Linearity cannot be determined','$T(v)=0$'],1,R`لو كان خطي لازم $T(3v)=3T(v)$، والمعطى 6، فالشرط الثاني مكسور.`,R`<b>صياغة السؤال متناقضة:</b> يقول "If $T$ is linear" والجواب المعتمد عند الدكتور B. لو أخذنا الكلام حرفيًا: خطي يعني $3T(v)=6T(v)$ إذن $T(v)=0$ وهو D. احفظ إن مفتاح الدكتور B.`],
+['R3-15',8,'If $T$ is linear and $T(3v)=6T(v)$, then:',['$T$ is linear','$T$ is not linear','Linearity cannot be determined','$T(v)=0$'],1,R`لو كان خطي لازم $T(3v)=3T(v)$، والمعطى 6، فالشرط الثاني مكسور.`,R`<b>الدكتور أكّد في مراجعة 19 ديسمبر:</b> الجواب B، غير خطي، لأن إخراج الثابت لازم يعطي $3T(v)$ مو $6T(v)$. البنك الأصلي كان حاله خطي، وهذا غلط.`],
 ['R3-16',8,'A transformation $T(x,y)=(x+2,y)$ is:',['Linear','Not linear','Depends on the basis','A projection'],1,R`$T(0,0)=(2,0)\neq(0,0)$`],
 /* chapter 9 */
 ['R3-17',9,R`If $Ax=\lambda x$, then $\lambda$ is called:`,['A determinant','A rank','An eigenvalue','A trace'],2,'الرقم = eigenvalue.'],
