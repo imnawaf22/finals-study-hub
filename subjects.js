@@ -4,6 +4,6 @@
    links: أزرار المادة [النص، الرابط] · note: سطر قصير تحت الاسم
    مادة بدون links تطلع وتحتها "المحتوى ينضاف قريب". */
 const SUBS=[
- {id:'cs2103',code:'CS2103',name:'Linear Algebra',date:'2026-12-20',color:'blue',links:[['تنبيهات الدكتور','#review-r1'],['ملخص مراجعة الجبر','#review-r2'],['Lessons & Quizzes','#cs2103'],['Question Bank','#cs2103bank'],['Linear Summary (F)','#linsum']],note:'9 شباتر، 145 سؤال، وتمارين الدكتور محلولة'},
+ {id:'cs2103',code:'CS2103',name:'Linear Algebra',date:'2026-12-20',color:'blue',links:[['تنبيهات الدكتور','#review-r1'],['ملخص مراجعة الجبر','#review-r2'],['التعريفات','#review-r3'],['Lessons & Quizzes','#cs2103'],['Question Bank','#cs2103bank'],['Linear Summary (F)','#linsum']],note:'9 شباتر، 145 سؤال، وتمارين الدكتور محلولة'},
  {id:'eng213',code:'ENG213',name:'Academic Writing',date:'2026-12-22',color:'purple',links:[['Question Bank','#eng213'],['Rules Summary','#eng213-rules']],note:'الشباتر 6 إلى 10: 60 سؤال و5 أسئلة مقالية'},
  {id:'cs2107',code:'CS2107',date:'2026-12-24',color:'pink'},{id:'cs2105',code:'CS2105',date:'2026-12-27',color:'orange'},{id:'cs2104',code:'CS2104',date:'2026-12-31',color:'green'},{id:'cs2106',code:'CS2106',date:'2027-01-03',color:'teal'}];
