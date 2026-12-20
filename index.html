@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;700;800&family=Marhey:wght@700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<link rel="stylesheet" href="s.css?v=15">
-<link rel="stylesheet" href="apps.css?v=15">
+<link rel="stylesheet" href="s.css?v=16">
+<link rel="stylesheet" href="apps.css?v=16">
 <style>
 #hub{display:grid;gap:18px}#hv{display:grid;gap:18px}#hub h1{font-size:clamp(30px,4.5vw,46px)}#hub h1,#hub h2,#hub h3,#hub nav.tabs a{unicode-bidi:plaintext;text-align:right}
 .hdr{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}.chip.btn{border:0;font-weight:700;color:var(--red);min-height:40px}
@@ -32,6 +32,7 @@
 .hmk{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:#fffc;color:var(--fg,#a01f3c)}.hmk.ok{background:#2f9e63;color:#fff}nav.tabs .hmk{padding:0 6px;margin-inline-start:6px;font-size:12px}.lmk{display:block;margin-top:4px}.chc.fin{box-shadow:0 0 0 3px #2f9e63 inset}
 .hp{display:grid;gap:12px}.hp.fin{box-shadow:0 0 0 3px #2f9e63 inset}.hp.fin .meter i{background:#2f9e63}.hpc{font:700 34px/1 Marhey,"Baloo Bhaijaan 2",sans-serif;color:#a01f3c;direction:ltr}.hpd{font-weight:700;color:#1b6243;background:#d9f1e3;border-radius:14px;padding:10px 14px}
 #mini{position:fixed;bottom:16px;left:16px;z-index:19;display:flex;gap:8px;align-items:center;border:0;border-radius:999px;padding:8px 16px;min-height:48px;background:#a01f3c;color:#fff;font:inherit;box-shadow:0 8px 24px #0003;cursor:pointer}#mini b{font:700 20px/1 Marhey,"Baloo Bhaijaan 2",sans-serif;direction:ltr}#mini span{font-size:14px}#mini small{font-size:12px;background:#fff3;border-radius:999px;padding:2px 8px}#mini[hidden]{display:none}
+.frp{display:block;width:100%;height:calc(100dvh - 110px);min-height:420px;border:0;border-radius:22px;background:#fff;box-shadow:0 6px 16px #a01f3c18}#A-fr nav.tabs a{unicode-bidi:plaintext}.wrap>div:empty{display:none}
 #toast{position:fixed;inset-inline:0;bottom:76px;margin:auto;width:max-content;max-width:calc(100% - 32px);z-index:20;background:#3c2029;color:#fff;border-radius:16px;padding:10px 18px;box-shadow:0 8px 24px #0004}
 @media(max-width:900px){.tdy{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.hm{--c:22px;gap:4px}.tmg{grid-template-columns:minmax(0,1fr);justify-items:center}.tmf{width:100%}.sh{grid-template-columns:minmax(0,1fr)}.sbar{grid-template-columns:70px minmax(0,1fr) 60px}}
 </style>
@@ -41,16 +42,17 @@
 <section id="hub" hidden><div id="hv"></div></section>
 <div id="toast" hidden role="status"></div>
 <button id="mini" hidden type="button" onclick="location.hash='home'" aria-label="ارجع للمؤقت"><b>--:--</b><span></span><small>المؤقت</small></button>
-<div id="A-la"></div><div id="A-ls"></div><div id="A-rv"></div><div id="A-cb"></div><div id="A-eb"></div>
+<div id="A-la"></div><div id="A-ls"></div><div id="A-rv"></div><div id="A-cb"></div><div id="A-eb"></div><div id="A-fr"></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="m.js?v=15"></script>
+<script src="m.js?v=16"></script>
 <script>const HUB=`<a href="#home" style="--bg:#fff;--fg:#a01f3c">Home</a>`;</script>
-<script src="ld.js?v=15"></script>
-<script src="c1.js?v=15"></script><script src="c2.js?v=15"></script><script src="c3.js?v=15"></script><script src="c4.js?v=15"></script><script src="c5.js?v=15"></script><script src="c6.js?v=15"></script><script src="c7.js?v=15"></script><script src="c8.js?v=15"></script><script src="c9.js?v=15"></script>
-<script src="labs.js?v=15"></script><script src="cq.js?v=15"></script><script src="ce.js?v=15"></script><script src="eq.js?v=15"></script>
-<script src="subjects.js?v=15"></script>
-<script src="s1.js?v=15"></script><script src="s2.js?v=15"></script><script src="s3.js?v=15"></script><script src="la.js?v=15"></script><script src="ls.js?v=15"></script><script src="r.js?v=15"></script><script src="d.js?v=15"></script><script src="ra.js?v=15"></script><script src="cb.js?v=15"></script><script src="eb.js?v=15"></script>
-<script src="hub.js?v=15"></script>
+<script src="ld.js?v=16"></script>
+<script src="c1.js?v=16"></script><script src="c2.js?v=16"></script><script src="c3.js?v=16"></script><script src="c4.js?v=16"></script><script src="c5.js?v=16"></script><script src="c6.js?v=16"></script><script src="c7.js?v=16"></script><script src="c8.js?v=16"></script><script src="c9.js?v=16"></script>
+<script src="labs.js?v=16"></script><script src="cq.js?v=16"></script><script src="ce.js?v=16"></script><script src="eq.js?v=16"></script>
+<script src="subjects.js?v=16"></script>
+<script src="s1.js?v=16"></script><script src="s2.js?v=16"></script><script src="s3.js?v=16"></script><script src="la.js?v=16"></script><script src="ls.js?v=16"></script><script src="r.js?v=16"></script><script src="d.js?v=16"></script><script src="ra.js?v=16"></script><script src="cb.js?v=16"></script><script src="eb.js?v=16"></script>
+<script src="fr.js?v=16"></script>
+<script src="hub.js?v=16"></script>
 </body>
 </html>
