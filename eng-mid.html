@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGL 215 Question Bank (Mid Term)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13101a);--ink:light-dark(#1d1729,#ece8f4);--soft:light-dark(#5a5168,#b3aac2);--accent:light-dark(#5b37b0,#a98bf0);--deep:light-dark(#35206e,#1d1336);--tint:light-dark(#f3eefc,#1f1930);--line:light-dark(#ddd2f3,#342a4a);--card:light-dark(#ffffff,#18131f);--coral:light-dark(#c8432b,#ff8a6e);--ok:light-dark(#0e7a4d,#3fcf8e);--bad:light-dark(#c2361f,#ff7a5f);--hl:light-dark(#fff1c2,#4a3d12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Lexend,system-ui,sans-serif;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:940px;margin:0 auto}
+.top{background:var(--deep);color:#fff;padding:clamp(26px,4vw,46px) max(5vw,16px)}
+.top .kick{font-family:Lexend,sans-serif;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#cbb8f5;margin:0 0 8px}
+.top h1{font-size:clamp(30px,4.6vw,46px)}
+.top p{color:#e1d8f5;margin:12px 0 0;max-width:64ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.facts span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 12px;font-size:15px}
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.stat{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;font-size:15px}
+.stat b{font-family:Lexend,sans-serif;color:var(--accent);font-size:18px}
+.prog{height:6px;background:var(--tint);border-radius:99px;margin:6px 0;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--coral);width:0;transition:width .3s}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:thin}
+.chips a{flex:none;min-height:34px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
+main{padding:10px max(5vw,16px) 40px}
+.sec{padding-top:34px}
+.sec>header{margin-bottom:16px}
+.sec>header .n{font-family:Lexend,sans-serif;font-weight:600;color:var(--accent);font-size:15px;margin:0 0 4px}
+.sec>header h2{font-size:clamp(26px,3.4vw,34px)}
+.sec>header p{color:var(--soft);margin:8px 0 0;max-width:68ch}
+h3.part{font-size:21px;margin:26px 0 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rule{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.rule h4{font-size:18px;color:var(--accent);margin-bottom:6px}
+.rule p{margin:6px 0}
+.rule ul{margin:6px 0;padding-left:20px}
+.rule li{margin:3px 0}
+.ex{list-style:none;padding:0!important;margin:8px 0 0}
+.ex li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0!important}
+.ex li .t{font-family:Lexend,sans-serif;font-weight:700;font-size:13px;margin-right:8px;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.t.y{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.t.x{background:color-mix(in srgb,var(--bad) 13%,transparent);color:var(--bad)}
+.t.e{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:16px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--tint);font-family:Lexend,sans-serif;font-weight:600;font-size:15px}
+.model{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0}
+.model h5{font:600 17px Lexend,sans-serif;text-align:center;margin:0 0 6px}
+.model p{margin:0;text-indent:2em}
+.sq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.sq .ref{font-size:13px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.sq .qq{margin:4px 0 0;font-weight:600}
+.sq ol,.sq ul{margin:6px 0;padding-left:22px}
+.sq .opts2{color:var(--soft);margin:4px 0 0}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:36px;display:inline-flex;align-items:center}
+details .ans{background:var(--tint);border-radius:10px;padding:10px 14px;margin-top:6px}
+details .ans p{margin:4px 0}
+.btn{min-height:38px;padding:0 14px;border-radius:10px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;cursor:pointer;font-size:15px}
+.btn.fill{background:var(--accent);color:var(--bg)}
+.qz{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.4vw,22px)}
+.card .q{font-family:Lexend,sans-serif;font-weight:600;font-size:clamp(17px,2.1vw,20px);line-height:1.35;margin:0 0 12px}
+.card .q small{display:block;font-family:"Source Sans 3",sans-serif;color:var(--soft);font-size:14px;margin-bottom:2px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:46px;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-weight:700;font-family:Lexend,sans-serif;font-size:14px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--tint)}
+.fb b{font-family:Lexend,sans-serif}
+.fb.right b{color:var(--ok)}.fb.wrong b{color:var(--bad)}
+.qs{color:var(--soft);font-size:15px;font-weight:600}
+.end{background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;margin-top:30px}
+.end .big{font-family:Lexend,sans-serif;font-weight:700;font-size:42px;color:var(--accent)}
+footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <p class="kick">ENGL 215 · Week 9</p>
+ <h1>Question Bank (Mid Term)</h1>
+ <p>Chapter 8 comparison and contrast paragraphs, then the Midterm warm-up 2 review of Chapters 3, 4 and 5. Each part gives the rules with examples, every question from the Week 9 slides solved and explained, and a short quiz.</p>
+ <div class="facts"><span>5 parts</span><span>All slide questions solved</span><span id="qn">Quizzes</span><span>Midterm: Chapters 3, 4 and 5 · MCQ + short answers</span></div>
+</div></header>
+<div class="sticky"><div class="wrap">
+ <div class="stat"><span>Quiz score: <b id="pct">0%</b> · <span id="cnt"></span></span><button class="btn" id="reset">Start quizzes again</button></div>
+ <div class="prog"><i id="bar"></i></div>
+ <nav class="chips" id="chips" aria-label="Parts"></nav>
+</div></div>
+<main><div class="wrap" id="main"></div><div class="wrap" id="end"></div></main>
+<footer><div class="wrap">Based on the ENGL 215 Week 9 slides (Chapter 8, pp. 171–195, and Midterm warm-up 2). Answers marked “sample answer” are one correct way; other wordings can also be correct.</div></footer>
+<script>
+{
+const Y=s=>`<span class="t y">✓ Correct</span>${s}`,X=s=>`<span class="t x">✗ Wrong</span>${s}`,E=s=>`<span class="t e">Example</span>${s}`;
+const ex=a=>`<ul class="ex">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const tbl=(h,r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const R=(t,b)=>`<div class="rule"><h4>${t}</h4>${b}</div>`;
+
+const S=[
+{id:'org',n:'Part 1 · Chapter 8 · Session 1',t:'Comparison and contrast paragraphs',d:'How to write the topic sentence, how to organize the support (point-by-point or block), and how to end the paragraph. Book pp. 171–181.',
+lesson:
+R('What is a comparison / contrast paragraph?',`<p>It explains how <b>two subjects</b> are <b>similar</b> (comparison), <b>different</b> (contrast), or <b>both</b>.</p>`+ex([E('Online classes and classes on campus · tea and coffee · British and American English · schools 50 years ago and schools today')]))+
+R('The topic sentence',`<p>It names the <b>two subjects</b> and says if the paragraph is about <b>similarities, differences or both</b>.</p>`+ex([Y('“Living in a dormitory and living with your family are different in three important ways.” (differences)'),Y('“Football and basketball have several things in common.” (similarities)'),Y('“Online classes and classes on campus are similar in some ways but different in others.” (both)'),Y('“The Olympics of ancient Greece and the Olympics of today have three key differences.” (p. 175)'),X('“Many students live in dormitories.” Only one subject, and no comparison.'),X('“Football is more popular than basketball.” This is one fact, not a controlling idea for a whole paragraph.')]))+
+R('Two ways to organize',tbl(['','Point-by-point','Block'],[['How','One main point (subtopic) at a time. Under each point, talk about <b>both</b> subjects.','All the <b>similarities</b> in one block, then all the <b>differences</b> in another block.'],['Outline','A. Lessons: online / campus<br>B. Attendance: online / campus<br>C. Quizzes: online / campus','A. Similarities: same teacher and book · attendance · quizzes on the LMS<br>B. Differences: screen vs. whiteboard · home vs. classroom · home vs. lab'],['Signals','The first difference … · A second difference … · The final difference …','Both … · Similarly … · However, there are also differences …']])+`<p><b>Either way:</b> discuss the <b>same points</b> in the <b>same order</b> for each subject.</p>`)+
+R('The concluding sentence',`<p>Three ways to end: <b>repeat the topic sentence</b> in different words, <b>restate</b> the similarities and differences, or give an <b>opinion or recommendation</b>.</p>`+ex([E('“To sum up, the ancient Olympics and the modern Olympics differ in their purpose, participants, and events.” (p. 176)'),E('“In short, the two phones differ in price, battery life and camera, so the choice depends on your needs.” (restate + recommendation)')]))+
+R('A short point-by-point example',`<div class="model"><h5>Tea and Coffee</h5><p><mark>Tea and coffee are similar in some ways but different in others.</mark> <mark>First</mark>, both drinks are popular in the morning, and both are served hot. <mark>A second point</mark> is caffeine. Coffee has a lot of caffeine, <mark>whereas</mark> green tea has much less. <mark>The final difference</mark> is taste. Coffee is strong and bitter. <mark>In contrast</mark>, tea is light and soft. <mark>In short</mark>, tea and coffee are both popular hot drinks, but they differ in caffeine and taste, so people should choose the one that suits them.</p></div><p>Highlighted: the topic sentence, the order signals, the contrast signals and the conclusion.</p>`)+
+R('Vocabulary: antonyms (p. 174)',`<p><b>Antonyms</b> are words with opposite meanings. They are very useful for contrast.</p>`+tbl(['Word','Antonym','Example'],[['wide','narrow','The old road was narrow, but the new road is wide.'],['mostly','seldom','Students mostly learned from books; they seldom used computers.'],['required','optional','Math is required, but art is optional.'],['interest','boredom','Online games create interest, but long lectures create boredom.'],['local','global','Economies were local; today they are global.'],['remain','move','Workers used to remain with one employer; now they move from job to job.'],['traditional','modern','Traditional classes use paper; modern classes use tablets.']])),
+solved:[
+{r:'Slide 4 · Warm-up',q:'Online or on campus? Type ONE similarity and ONE difference.',a:'<p><b>Sample answer:</b> Similar: <i>Both online classes and classes on campus have a teacher and a timetable.</i></p><p>Different: <i>Online, you stay at home, but on campus you meet your friends.</i></p><p>Use <b>both</b> for a similarity and <b>but</b> for a difference.</p>'},
+{r:'Slide 9 · The model, p. 172 · Q1',q:'“Changes in Education for the 21st Century”: underline the topic sentence. What is the topic? What is the controlling idea?',a:'<p><b>Topic sentence:</b> sentence 1, “To understand 21st century education, let’s examine the similarities and differences between the schools of 50 years ago and the schools of today.”</p><p><b>Topic:</b> schools of 50 years ago and schools of today (21st century education).</p><p><b>Controlling idea:</b> their similarities and differences.</p>'},
+{r:'Slide 9 · Q2',q:'Underline the three main points. What kind of information explains each point?',a:'<p><b>Point 1</b> (sentence 2): what students studied then and now.</p><p><b>Point 2</b> (sentence 6): methods of teaching and learning.</p><p><b>Point 3</b> (sentence 11): the purpose of education.</p><p>Each point is explained with <b>facts and examples</b> about the past (the mid-20th century) and then the present (the 21st century). For example, students then learned from teachers and textbooks; today the Web is also a major source.</p>'},
+{r:'Slide 9 · Q3',q:'Underline the conclusion. How many sentences does it have?',a:'<p>Sentences 19 and 20: “In summary, education in the 21st century is firmly rooted in the basics … However, modern education has expanded what students learn, how they learn it, and why.”</p><p>It has <b>two sentences</b>: the first restates the similarity, the second restates the differences.</p>'},
+{r:'Slide 9 · Q4',q:'Circle three transition signals.',a:'<p>Any three of: <b>First</b> (2), <b>However</b> (5, 14, 20), <b>in addition</b> (5), <b>Next</b> (6), <b>Unlike</b> (10), <b>Finally</b> (11), <b>In contrast</b> (16), <b>Therefore</b> (18), <b>In summary</b> (19).</p><p>Extra: the model is organized <b>point-by-point</b> (each point talks about then and now).</p>'},
+{r:'Slide 10 · Practice 1, p. 174',q:'Match the antonyms: 1 wide · 2 mostly · 3 required · 4 interest · 5 local · 6 remain · 7 traditional.',a:'<p>1 wide → <b>g narrow</b> · 2 mostly → <b>f seldom</b> · 3 required → <b>e optional</b> · 4 interest → <b>b boredom</b> · 5 local → <b>c global</b> · 6 remain → <b>a move</b> · 7 traditional → <b>d modern</b></p>'},
+{r:'Slide 11 · Two ways to organize',q:'1 Which outline discusses one main point at a time? 2 Which puts all the similarities together, then all the differences? 3 Are the same points in the same order for both subjects?',a:'<p>1 <b>Outline A</b> (point-by-point: lessons, attendance, quizzes).</p><p>2 <b>Outline B</b> (block: similarities, then differences).</p><p>3 <b>Yes.</b> Both outlines use the same three points (lessons, attendance, quizzes) in the same order.</p>'},
+{r:'Slide 12 · Complete the rule',q:'Word box: two · differences · Point-by-point · Block · same · order · opinion',a:'<p>1 The topic sentence names the <b>two</b> subjects and says if the paragraph is about similarities, <b>differences</b> or both.</p><p>2 <b>Point-by-point</b> organization: one main point (subtopic) at a time.</p><p>3 <b>Block</b> organization: all the similarities in one block, all the differences in another.</p><p>4 In both methods, present the <b>same</b> points in the same <b>order</b> for the two subjects.</p><p>5 The conclusion can repeat the topic sentence, restate the similarities / differences, or give an <b>opinion</b> or a recommendation.</p>'},
+{r:'Slide 14 · Poll Q1',q:'The best topic sentence for a paragraph about living in a dormitory and living with your family:',o:['a) Many students live in dormitories.','b) Living in a dormitory and living with your family are different in three important ways.','c) My family lives in Dammam.'],a:'<p><b>b.</b> It names both subjects and says the paragraph is about differences. (a) and (c) name only one subject and are just facts.</p>'},
+{r:'Slide 14 · Poll Q2',q:'Which topic sentence shows the paragraph is about SIMILARITIES?',o:['a) Football and basketball have several things in common.','b) Football is more popular than basketball.','c) There are three key differences between football and basketball.'],a:'<p><b>a.</b> “Have several things in common” means similarities. (c) is about differences, and (b) is only one fact.</p>'},
+{r:'Slide 14 · Poll Q3',q:'The best concluding sentence for a paragraph about two phones:',o:['a) In short, the two phones differ in price, battery life and camera, so the choice depends on your needs.','b) Next, the camera is very good.','c) My father bought a new phone last week.'],a:'<p><b>a.</b> It starts with a conclusion signal (In short), restates the differences and gives a recommendation. (b) is a supporting sentence; (c) is off topic.</p>'},
+{r:'Slides 15–16 · Opposing Styles of Management, p. 179',q:'Put sentences a–k in order. Is the paragraph point-by-point or block?',a:'<p><b>Order: j → f → k → b → h → d → a → g → i → c → e</b></p><p>j topic sentence (two very different ways) · f first difference: who makes decisions · k top-down: the owner decides · b <i>In contrast</i>, bottom-up welcomes opinions · h second difference: time · d top-down is fast · a <i>On the other hand</i>, bottom-up is slow · g final difference: attitude · i top-down: negative attitude · c <i>However</i>, bottom-up: team feeling · e conclusion (<i>In the end</i>, recommendation).</p><p>It is <b>point-by-point</b>: each difference (decisions, time, attitude) talks about both styles.</p>'},
+{r:'Slide 17 · Spot the difference',q:'Look at the dog and the cat. Type one similarity and two differences. Use both… / but…',a:'<p><b>Sample answer:</b> <i>Both the dog and the cat have light orange and white fur.</i></p><p><i>The dog is big, but the cat is small.</i></p><p><i>The dog is standing on four legs, but the cat is standing on its back legs.</i></p>'},
+{r:'Slide 18 · Exit ticket',q:'1 Point-by-point or block? “First I wrote all the similarities, then all the differences.” 2 Write a topic sentence comparing tea and coffee. 3 Antonyms: local ↔ ___ · required ↔ ___',a:'<p>1 <b>Block.</b></p><p>2 <b>Sample:</b> <i>Tea and coffee are similar in some ways but different in others.</i> (or: <i>Tea and coffee have three important differences.</i>)</p><p>3 local ↔ <b>global</b> · required ↔ <b>optional</b></p>'}
+],
+quiz:[
+['Which topic sentence is about BOTH similarities and differences?',['Cats are popular pets.','Cats and dogs are similar in some ways but different in others.','Cats and dogs have three key differences.','Dogs need a lot of exercise.'],1,'It names two subjects and says “similar … but different”, so the paragraph covers both.'],
+['In point-by-point organization, the writer…',['writes all the similarities, then all the differences','discusses one main point for both subjects, then moves to the next point','writes about only one subject','puts the conclusion first'],1,'Point-by-point = one subtopic at a time, with both subjects under each one.'],
+['A writer puts all the similarities in the first half and all the differences in the second half. This is…',['block organization','point-by-point organization','logical division by kinds','a process paragraph'],0,'Block organization = one block of similarities, then one block of differences.'],
+['Which is NOT a good way to write a comparison / contrast conclusion?',['Repeat the topic sentence in different words','Restate the similarities and differences','Give an opinion or a recommendation','Introduce a new third subject'],3,'A conclusion never adds a new subject or a new main idea.'],
+['What is the antonym of “traditional”?',['local','modern','required','narrow'],1,'traditional ↔ modern (p. 174).'],
+['What is the antonym of “remain”?',['move','seldom','optional','global'],0,'remain (stay) ↔ move.'],
+['Outline: “A. Price – Phone X / Phone Y · B. Battery – Phone X / Phone Y · C. Camera – Phone X / Phone Y”. Which organization is this?',['Block','Point-by-point','Chronological','Unity'],1,'Each point (price, battery, camera) covers both phones, so it is point-by-point.'],
+['Which is the weakest topic sentence for a paragraph comparing Riyadh and Jeddah?',['Riyadh and Jeddah are different in three main ways.','Riyadh and Jeddah have several things in common.','Riyadh is the capital of Saudi Arabia.','Riyadh and Jeddah are alike in some ways but different in others.'],2,'It names only one city and is just a fact, so it cannot control a comparison paragraph.']
+]},
+
+{id:'sig',n:'Part 2 · Chapter 8 · Session 2',t:'Comparison and contrast signals',d:'Words that show similarities and differences, their punctuation, and parallel structure with both … and / not only … but also. Book pp. 182–190.',
+lesson:
+R('Signals to show similarities',tbl(['Type','Signals','Example'],[['Sentence connectors','similarly · likewise · also · too','Riyadh is hot in summer. <b>Similarly</b>, Dammam is very hot.'],['Coordinating','and … too','Ali likes green tea, <b>and</b> Omar likes it <b>too</b>.'],['Paired conjunctions','both … and · not only … but also','<b>Both</b> Ali <b>and</b> Omar like green tea.'],['Subordinating','as · just as','Omar drinks green tea every day, <b>just as</b> Ali does.'],['Others','similar (to) · the same (as) · like · equal (to) · equally','<b>Like</b> Ali, Omar drinks green tea every morning.']]))+
+R('Signals to show differences',tbl(['Type','Signals','Example'],[['Sentence connectors','however · in contrast · on the other hand','Riyadh is dry. <b>In contrast</b>, Jeddah is humid.'],['Coordinating','but · yet','Riyadh is dry, <b>but</b> Jeddah is humid.'],['Subordinating','while · whereas · although · even though','<b>Whereas</b> Riyadh is dry, Jeddah is humid.'],['Others','unlike · different from · differ (from / in)','<b>Unlike</b> Riyadh, Jeddah is humid.']]))+
+R('Punctuation rules',`<ul><li><b>Sentence connectors</b> (similarly, however, in contrast, on the other hand) start a new sentence and take a comma: <i>Riyadh is dry. However, Jeddah is humid.</i> You can also use a semicolon: <i>Riyadh is dry; however, Jeddah is humid.</i></li><li><b>but / yet</b> joining two sentences: comma before them.</li><li><b>while / whereas</b>: always a comma, even in the middle: <i>Riyadh is dry, whereas Jeddah is humid.</i></li><li><b>unlike / different from / like</b> + a <b>noun</b>, not a full sentence.</li></ul>`+ex([Y('Unlike Riyadh, Jeddah is near the sea.'),X('Unlike Riyadh, Jeddah it is near the sea. (extra subject “it”)'),X('Unlike Riyadh is dry, Jeddah is humid. (unlike + a sentence)'),Y('Coffee has a lot of caffeine, whereas green tea has less.'),X('Coffee has a lot of caffeine whereas green tea has less. (missing comma)')]))+
+R('Parallelism',`<p>With <b>both … and</b> and <b>not only … but also</b>, the two parts must have the <b>same grammar form</b>: adjective + adjective, noun + noun, verb + verb.</p>`+ex([Y('The laptop is both <b>cheap</b> and <b>fast</b>. (adj + adj)'),X('The laptop is both cheap and it is fast.'),Y('He is both <b>clever</b> and <b>hard-working</b>.'),X('He is both clever and works hard.'),Y('My brother not only <b>works</b> during the day but also <b>studies</b> at night. (verb + verb)'),Y('<b>Both</b> Fahad <b>and</b> Majed <b>are</b> in section 401. (two subjects → plural verb)')])),
+solved:[
+{r:'Slide 22 · Warm-up',q:'Riyadh and Jeddah: type as many differences as you can (weather, the sea, food, size and buildings, the way people speak).',a:'<p><b>Sample answers:</b></p><ul><li>Riyadh is dry, but Jeddah is humid.</li><li>Unlike Riyadh, Jeddah is on the Red Sea.</li><li>Jeddah is famous for seafood, whereas Riyadh is famous for kabsa and dates.</li><li>Riyadh is bigger and has more tall towers than Jeddah.</li><li>People in Jeddah speak with a Hijazi accent, while people in Riyadh speak with a Najdi accent.</li></ul>'},
+{r:'Slide 26 · The model, p. 182 · Q1',q:'“Two Varieties of English”: which sentences talk about similarities?',a:'<p><b>Sentence 1</b> (both are taught in schools around the world) and the first part of <b>sentence 2</b> (they are mutually understandable). The last sentence (13) also repeats the similarity: they are still learning the same language.</p>'},
+{r:'Slide 26 · Q2',q:'Does the topic sentence say the paragraph is mostly about similarities or differences?',a:'<p><b>Differences.</b> Sentence 2: “there are quite a few differences between them.”</p>'},
+{r:'Slide 26 · Q3',q:'Circle the contrast words in sentences 2, 4, 5 and 6.',a:'<p>2 <b>Although</b> · 4 <b>but</b> (one way … but another way) · 5 <b>but</b> · 6 <b>whereas</b></p>'},
+{r:'Slide 26 · Q4',q:'Point-by-point or block?',a:'<p><b>Point-by-point.</b> After the short similarity at the start, the writer takes one point at a time (spelling, then vocabulary, then pronunciation) and gives British and American English for each point.</p>'},
+{r:'Slide 28 · Parallelism',q:'1 The new library is both large and ___ (quiet / quietly / quietness). 2 My brother not only works during the day ___ also studies at night. 3 ___ Fahad and Majed are in section 401. 4 This laptop is not only fast but also ___ (cheap / it is cheap / cheaply). 5 Correct it: He is both clever and works hard.',a:'<p>1 <b>quiet</b> (adjective, like “large”)</p><p>2 <b>but</b> (not only … but also)</p><p>3 <b>Both</b></p><p>4 <b>cheap</b> (adjective, like “fast”)</p><p>5 <b>He is both clever and hard-working.</b> (adjective + adjective)</p>'},
+{r:'Slide 30 · Say it three ways · 1',q:'Winter nights in Riyadh are cold. Jeddah is warm all year.',a:'<p>Connector: <i>Winter nights in Riyadh are cold. <b>In contrast</b>, Jeddah is warm all year.</i></p><p>but: <i>Winter nights in Riyadh are cold, <b>but</b> Jeddah is warm all year.</i></p><p>whereas: <i>Winter nights in Riyadh are cold, <b>whereas</b> Jeddah is warm all year.</i></p>'},
+{r:'Slide 30 · Say it three ways · 2',q:'Coffee has a lot of caffeine. Green tea has less caffeine.',a:'<p>Connector: <i>Coffee has a lot of caffeine. <b>However</b>, green tea has less caffeine.</i></p><p>but: <i>Coffee has a lot of caffeine, <b>but</b> green tea has less.</i></p><p>whereas: <i><b>Whereas</b> coffee has a lot of caffeine, green tea has less.</i></p>'},
+{r:'Slide 30 · Say it three ways · 3',q:'Online shopping is fast. Shopping in a mall is more fun.',a:'<p>Connector: <i>Online shopping is fast. <b>On the other hand</b>, shopping in a mall is more fun.</i></p><p>but: <i>Online shopping is fast, <b>but</b> shopping in a mall is more fun.</i></p><p>whereas: <i>Online shopping is fast, <b>whereas</b> shopping in a mall is more fun.</i></p>'},
+{r:'Slide 31 · Team tea or team coffee?',q:'Write 2 sentences: one with both … and, one with whereas or unlike.',a:'<p><b>Sample answers:</b> <i>Both tea and coffee are popular morning drinks.</i></p><p><i>Unlike coffee, green tea has only a little caffeine.</i> / <i>I drink coffee in the morning, whereas my sister drinks tea.</i></p>'},
+{r:'Slide 32 · Writing (30 minutes)',q:'Compare and contrast studying online and studying on campus.',a:'<p><b>Outline (point-by-point):</b> A. Teachers and materials (similar) · B. Place of study (different) · C. Time and social life (different)</p><div class="model"><h5>Online and On-Campus Study</h5><p>Studying online and studying on campus are similar in some ways, but they are different in others. First, <b>both</b> kinds of study have the same teachers and the same textbooks, and students take their quizzes on the LMS <b>too</b>. <b>However</b>, the place of study is different. Online students learn at home, <b>whereas</b> campus students sit in a classroom with their classmates. The final difference is time and social life. Online students save time because they do not drive to the university. <b>In contrast</b>, campus students spend time in traffic, <b>but</b> they can meet their friends and use the library. In conclusion, online and on-campus study share the same teachers and materials, but they differ in place and social life, so students should choose the one that fits their lives.</p></div><p>Check: title · topic sentence names both subjects · same points in the same order · 2 comparison signals (both, too) and 2+ contrast signals (however, whereas, in contrast, but) · commas · concluding sentence.</p>'},
+{r:'Slide 34 · Exit ticket',q:'1 Join with whereas: Ali is tall. His brother is short. 2 Correct it: Unlike Riyadh, Jeddah it is near the sea. 3 Write one sentence about your phone with not only … but also.',a:'<p>1 <i>Ali is tall, <b>whereas</b> his brother is short.</i> (or: <i>Whereas Ali is tall, his brother is short.</i>)</p><p>2 <i>Unlike Riyadh, Jeddah is near the sea.</i> Delete the extra subject “it”.</p><p>3 <b>Sample:</b> <i>My phone is not only fast but also light.</i></p>'}
+],
+quiz:[
+['Riyadh is hot in summer. ___, Dammam is very hot.',['However','Similarly','Whereas','Unlike'],1,'Both cities are hot, so we need a similarity connector.'],
+['Which sentence is punctuated correctly?',['Riyadh is dry whereas Jeddah is humid.','Riyadh is dry, whereas Jeddah is humid.','Riyadh is dry. Whereas Jeddah is humid.','Riyadh is dry, whereas, Jeddah is humid.'],1,'whereas always takes a comma, even in the middle of the sentence.'],
+['___ Riyadh, Jeddah is near the sea.',['Unlike','Whereas','However','Both'],0,'unlike + a noun (Riyadh). whereas and however need a full sentence.'],
+['The course is both useful and ___.',['interest','interesting','it is interesting','interestingly'],1,'Parallelism: adjective (useful) + adjective (interesting).'],
+['Which signal shows a SIMILARITY?',['on the other hand','whereas','just as','in contrast'],2,'just as shows that two things are alike.'],
+['Ali likes football, and Omar likes it ___.',['too','but','either','unlike'],0,'and … too shows a similarity.'],
+['She not only speaks English ___ writes it well.',['and also','but also','but','or'],1,'The pair is not only … but also.'],
+['Which sentence is correct?',['Unlike coffee has caffeine, tea has less.','Unlike coffee, green tea has little caffeine.','Unlike coffee, green tea it has little caffeine.','Unlike, coffee green tea has little caffeine.'],1,'unlike + noun, then a normal sentence with one subject.']
+]},
+
+{id:'ch3',n:'Part 3 · Midterm warm-up · Chapter 3',t:'Paragraph structure and topic sentences',d:'The parts of a paragraph, the topic and the controlling idea, supporting and concluding sentences, format, and compound subjects and verbs.',
+lesson:
+R('The three parts of a paragraph',tbl(['Part','Job','Example'],[['Topic sentence','Gives the main idea: <b>topic + controlling idea</b>','<mark>Smart watches</mark> <i>help people stay healthy in three ways.</i>'],['Supporting sentences','Explain and prove the main idea with reasons, facts and examples. They do <b>not</b> add a new main idea.','First, they count your steps every day.'],['Concluding sentence','Ends the paragraph: summarizes the main points or repeats the main idea in different words.','In conclusion, smart watches help people move more, sleep better and watch their heart.']]))+
+R('Topic + controlling idea',`<p>The <b>topic</b> is what the paragraph is about. The <b>controlling idea</b> is what you say about it; it limits the paragraph.</p>`+ex([E('“<mark>Riyadh Season</mark> <i>attracts visitors for three main reasons.</i>” Topic = Riyadh Season · Controlling idea = attracts visitors for three main reasons'),X('“My phone has a 6.1-inch screen.” Just a fact; there is nothing to explain.'),X('“Smart watches are watches.” Says nothing.'),Y('“Smart watches help people stay healthy in three ways.”')]))+
+R('Format',`<ul><li>Give the paragraph a <b>title</b>.</li><li><b>Indent</b> the first line.</li><li>Start each sentence with a capital letter and end it with a period.</li></ul>`)+
+R('Compound subjects and compound verbs',ex([E('<b>Compound subject</b> (two subjects, one verb): <i>Ali and Omar study in the library.</i>'),E('<b>Compound verb</b> (one subject, two verbs): <i>Ali studies and works in the library.</i>'),E('Simple: <i>Ali studies in the library.</i>')])),
+solved:[
+{r:'Slide 38 · True or false? · 1',q:'A topic sentence has two parts: the topic and the controlling idea.',a:'<p><b>True.</b></p>'},
+{r:'Slide 38 · 2',q:'Supporting sentences give a new main idea.',a:'<p><b>False.</b> Supporting sentences <b>explain and prove</b> the main idea of the topic sentence. They do not give a new main idea.</p>'},
+{r:'Slide 38 · 3',q:'“My phone has a 6.1-inch screen.” is a good topic sentence.',a:'<p><b>False.</b> It is only a fact; it has no controlling idea to develop. Better: <i>My phone is perfect for students for three reasons.</i></p>'},
+{r:'Slide 38 · 4',q:'A concluding sentence can summarize the main points.',a:'<p><b>True.</b> It can also repeat the topic sentence in different words.</p>'},
+{r:'Slide 38 · 5',q:'A paragraph needs a title, and its first line is indented.',a:'<p><b>True.</b></p>'},
+{r:'Slide 39 · MCQ 1',q:'“Riyadh Season attracts visitors for three main reasons.” What is the controlling idea?',o:['a) Riyadh Season','b) attracts visitors for three main reasons','c) visitors'],a:'<p><b>b.</b> “Riyadh Season” is the topic; the controlling idea is what the writer says about it.</p>'},
+{r:'Slide 39 · MCQ 2',q:'Which sentence has a compound verb?',o:['a) Ali and Omar study in the library.','b) Ali studies and works in the library.','c) Ali studies in the library.'],a:'<p><b>b.</b> One subject (Ali) with two verbs (studies, works). (a) has a compound <i>subject</i>.</p>'},
+{r:'Slide 39 · MCQ 3',q:'Which is the best topic sentence?',o:['a) Smart watches are watches.','b) Smart watches help people stay healthy in three ways.','c) I bought a smart watch on Tuesday.'],a:'<p><b>b.</b> It has a clear topic and a controlling idea. (a) says nothing; (c) is a fact.</p>'},
+{r:'Slide 45 · Final challenge · 1',q:'Write a topic sentence about the reasons for studying in the evening.',a:'<p><b>Sample:</b> <i>Many students prefer to study in the evening for three main reasons.</i></p>'},
+{r:'Slide 45 · Final challenge · 5',q:'Add a concluding sentence: … In conclusion, ______ .',a:'<p><b>Sample</b> (for the evening paragraph): <i>In conclusion, studying in the evening is quiet, flexible and productive, so it is a good choice for many students.</i></p><p>Restate the main points; do not add a new idea.</p>'}
+],
+quiz:[
+['“Online classes save students time in three ways.” What is the topic?',['save students time','Online classes','three ways','students'],1,'The topic is what the sentence is about: online classes.'],
+['In the same sentence, what is the controlling idea?',['Online classes','save students time in three ways','classes','students'],1,'The controlling idea is what the writer says about the topic.'],
+['Which is the best topic sentence?',['I have a laptop.','My laptop is grey.','A laptop is useful for university students for several reasons.','Laptops were invented many years ago.'],2,'It has a topic and a controlling idea that the paragraph can develop.'],
+['What do supporting sentences do?',['Introduce a new topic','Explain and prove the main idea','Only repeat the title','End the paragraph'],1,'They give reasons, facts and examples for the topic sentence.'],
+['Which sentence has a compound subject?',['Sara reads and writes every day.','Sara reads every day.','Sara and Noura read every day.','Sara reads books.'],2,'Two subjects (Sara, Noura) share one verb.'],
+['Which sentence has a compound verb?',['Fahad cooks and cleans on Fridays.','Fahad and Ali cook on Fridays.','Fahad cooks on Fridays.','Fahad is a cook.'],0,'One subject (Fahad) with two verbs (cooks, cleans).'],
+['Which is NOT part of paragraph format?',['A title','An indented first line','Capital letters at the start of sentences','A list of bullet points'],3,'A paragraph is written in full sentences, not bullet points.']
+]},
+
+{id:'ch4',n:'Part 4 · Midterm warm-up · Chapter 4',t:'Conjunctions, unity and sentence errors',d:'FANBOYS, logical division, unity, and how to fix run-ons, comma splices and fragments.',
+lesson:
+R('FANBOYS: coordinating conjunctions',tbl(['Word','Meaning','Example'],[['for','reason','He is studying medicine, <b>for</b> he wants to help people.'],['and','adds information','I made tea, <b>and</b> my brother made sandwiches.'],['nor','adds a negative (question word order after it)','He doesn’t eat meat, <b>nor</b> does he eat fish.'],['but','contrast','The test was long, <b>but</b> it was easy.'],['or','choice','Do you want to meet on Monday, <b>or</b> is Tuesday better?'],['yet','surprising contrast','I was very tired, <b>yet</b> I finished my essay.'],['so','result','The road was closed, <b>so</b> we took another way.']])+`<p>When a FANBOYS word joins two complete sentences, put a <b>comma before it</b>.</p>`)+
+R('Logical division and unity',`<p><b>Logical division</b> divides a topic into parts: kinds, reasons, advantages, ways … Each supporting point is one part.</p><p><b>Unity</b>: every sentence must be about the topic sentence. A sentence that goes off topic breaks the unity.</p>`+ex([E('Topic sentence: <i>There are three kinds of students in an online class.</i> → the first kind · the second kind · the third kind (division by <b>kinds</b>)'),X('<i>The LMS was built in 2002.</i> This is not about kinds of students, so it breaks the unity.')]))+
+R('Sentence errors',tbl(['Error','What is wrong','Fix'],[['Run-on','Two sentences with no punctuation between them.<br><i>The exam is on Thursday we need to study.</i>','Add a period, a semicolon, or a comma + FANBOYS: <i>The exam is on Thursday, so we need to study.</i>'],['Comma splice','Two sentences joined with only a comma.<br><i>I called him twice, he didn’t answer.</i>','<i>I called him twice, but he didn’t answer.</i> / <i>I called him twice. He didn’t answer.</i>'],['Fragment','Not a complete sentence: a dependent clause alone, or no subject / verb.<br><i>Because the library closes at ten.</i>','Join it to a complete sentence: <i>We must leave early because the library closes at ten.</i>']])),
+solved:[
+{r:'Slide 40 · FANBOYS 1',q:'I was very tired, ___ I finished my essay.',o:['a) yet','b) for','c) or'],a:'<p><b>a) yet.</b> Surprising contrast: tired, but still finished.</p>'},
+{r:'Slide 40 · FANBOYS 2',q:'He is studying medicine, ___ he wants to help people.',o:['a) nor','b) for','c) but'],a:'<p><b>b) for.</b> It gives the reason (= because).</p>'},
+{r:'Slide 40 · FANBOYS 3',q:'Do you want to meet on Monday, ___ is Tuesday better?',o:['a) so','b) and','c) or'],a:'<p><b>c) or.</b> A choice between two days.</p>'},
+{r:'Slide 40 · FANBOYS 4',q:'He doesn’t eat meat, ___ does he eat fish.',o:['a) nor','b) so','c) yet'],a:'<p><b>a) nor.</b> It adds a second negative; notice the question word order “does he eat”.</p>'},
+{r:'Slide 41 · Unity 1–4',q:'Topic sentence: There are three kinds of students in an online class. Which sentence breaks the unity?',a:'<p><b>Sentence 3: “The LMS was built in 2002.”</b> It is not about the kinds of students. Sentences 1, 2 and 4 each describe one kind.</p>'},
+{r:'Slide 41 · 5',q:'Is this logical division by kinds, reasons or advantages?',a:'<p><b>Kinds</b> (the first kind, the second kind, the third kind).</p>'},
+{r:'Slide 42 · Fix the sentences · 1',q:'The exam is on Thursday we need to study.',a:'<p><b>Run-on.</b> Fix: <i>The exam is on Thursday, so we need to study.</i> (or a period / semicolon after Thursday)</p>'},
+{r:'Slide 42 · 2',q:'Because the library closes at ten.',a:'<p><b>Fragment</b> (a dependent clause alone). Fix: <i>Because the library closes at ten, we must leave early.</i></p>'},
+{r:'Slide 42 · 3',q:'I called him twice, he didn’t answer.',a:'<p><b>Comma splice.</b> Fix: <i>I called him twice, but he didn’t answer.</i></p>'},
+{r:'Slide 42 · 4',q:'The class ended early, so we went to the café.',a:'<p><b>Correct.</b> Two complete sentences joined by a comma + so.</p>'},
+{r:'Slide 42 · 5',q:'For example, coffee, tea and juice.',a:'<p><b>Fragment</b> (no subject and no verb). Fix: <i>For example, the café sells coffee, tea and juice.</i></p>'},
+{r:'Slide 45 · Final challenge · 2',q:'Combine with so: The road was closed. We took another way.',a:'<p><i>The road was closed, <b>so</b> we took another way.</i></p>'},
+{r:'Slide 45 · Final challenge · 4',q:'Correct it: The shop was closed, we went home.',a:'<p>Comma splice. Fix: <i>The shop was closed, <b>so</b> we went home.</i> (or two sentences)</p>'}
+],
+quiz:[
+['It was raining, ___ we stayed at home.',['for','so','nor','or'],1,'so shows the result.'],
+['I studied hard, ___ I failed the quiz.',['for','yet','and','or'],1,'yet shows a surprising contrast.'],
+['She didn’t call, ___ did she send a message.',['nor','but','so','for'],0,'nor adds a second negative and is followed by question word order.'],
+['“My brother fixed the car he didn’t need help.” This sentence is…',['correct','a fragment','a run-on','a comma splice'],2,'Two sentences with no punctuation between them = run-on.'],
+['“We missed the bus, we were late.” This sentence is…',['correct','a run-on','a fragment','a comma splice'],3,'Two sentences joined with only a comma = comma splice.'],
+['“When the teacher arrived.” This is…',['a complete sentence','a fragment','a comma splice','a run-on'],1,'A dependent clause alone is a fragment.'],
+['Topic sentence: “Exercise has three advantages.” Which sentence breaks the unity?',['It makes your heart strong.','It helps you sleep better.','My gym is near the mall.','It reduces stress.'],2,'The gym’s location is not an advantage of exercise.'],
+['Which sentence is correct?',['I was hungry, I ate a sandwich.','I was hungry I ate a sandwich.','I was hungry, so I ate a sandwich.','Because I was hungry.'],2,'Comma + FANBOYS correctly joins two complete sentences.']
+]},
+
+{id:'ch5',n:'Part 5 · Midterm warm-up · Chapter 5',t:'Process paragraphs and complex sentences',d:'Steps in time order, time-order signals, and commas with time clauses.',
+lesson:
+R('Process paragraphs',`<p>A process paragraph explains <b>how to do something</b>, step by step, in <b>time order</b>.</p><p><b>Time-order signals:</b> Before you start · First · Then · Next · After that · When … · As soon as … · Finally</p>`+ex([E('<i>How to charge your phone:</i> First, find the charger. Then, plug it into the wall. After you plug it in, connect the cable to your phone. Finally, wait until the battery is full.')]))+
+R('Complex sentences with time clauses',`<p>A complex sentence = an <b>independent clause</b> + a <b>dependent clause</b> that starts with a subordinator: <b>after, before, when, as soon as, until, while</b>.</p><ul><li>Dependent clause <b>first</b> → put a <b>comma</b> after it: <i>After you log in, click Start.</i></li><li>Dependent clause <b>second</b> → <b>no comma</b>: <i>Click Start after you log in.</i> · <i>Wait until the light turns green.</i></li><li>A dependent clause alone is a <b>fragment</b>: <i>As soon as the bell rings.</i> ✗</li></ul>`+ex([Y('As soon as the bell rings, leave the room.'),Y('Leave the room as soon as the bell rings.'),X('After, you log in click Start. (comma in the wrong place)'),X('Wait, until the light turns green. (no comma when the clause is second)')])),
+solved:[
+{r:'Slide 43 · Steps in order',q:'How to make Arabic coffee: put steps a–f in order (1–6).',a:'<p><b>1 f</b> Before you start, prepare the coffee, cardamom and water. → <b>2 b</b> First, boil the water in a dallah. → <b>3 c</b> When the water boils, add the coffee. → <b>4 d</b> After that, let it boil for about ten minutes. → <b>5 e</b> Then, add the cardamom and let it rest for a minute. → <b>6 a</b> Finally, pour it into small cups and serve it with dates.</p><p>So: a = 6 · b = 2 · c = 3 · d = 4 · e = 5 · f = 1. The signals (Before you start, First, When, After that, Then, Finally) show the order.</p>'},
+{r:'Slide 44 · MCQ 1',q:'Choose the correct punctuation.',o:['a) After you log in click Start.','b) After you log in, click Start.','c) After, you log in click Start.'],a:'<p><b>b.</b> The time clause comes first, so a comma goes after it.</p>'},
+{r:'Slide 44 · MCQ 2',q:'Choose the correct punctuation.',o:['a) Wait, until the light turns green.','b) Wait until, the light turns green.','c) Wait until the light turns green.'],a:'<p><b>c.</b> The time clause comes second, so there is no comma.</p>'},
+{r:'Slide 44 · MCQ 3',q:'Which one is a complete sentence?',o:['a) As soon as the bell rings.','b) As soon as the bell rings, leave the room.','c) Leaving the room as soon as the bell rings.'],a:'<p><b>b.</b> It has an independent clause (leave the room). (a) is a dependent clause alone; (c) has no subject and no main verb.</p>'},
+{r:'Slide 45 · Final challenge · 3',q:'Write one step for how to charge your phone, using After.',a:'<p><b>Sample:</b> <i>After you plug the charger into the wall, connect the cable to your phone.</i></p>'}
+],
+quiz:[
+['Which sentence is punctuated correctly?',['When you finish the test hand it to the teacher.','When you finish the test, hand it to the teacher.','When, you finish the test hand it to the teacher.','When you finish, the test hand it to the teacher.'],1,'The time clause comes first, so put a comma after it.'],
+['Which sentence is punctuated correctly?',['Hand the test to the teacher, when you finish.','Hand the test to the teacher when you finish.','Hand the test, to the teacher when you finish.','Hand, the test to the teacher when you finish.'],1,'The time clause comes second, so no comma.'],
+['Which is a fragment?',['Before you leave the house.','Before you leave the house, turn off the lights.','Turn off the lights before you leave the house.','Turn off the lights.'],0,'A dependent clause alone is not a complete sentence.'],
+['Which signal usually starts the LAST step of a process?',['First','Before you start','Finally','Next'],2,'Finally introduces the last step.'],
+['Which word is a time subordinator?',['but','as soon as','however','so'],1,'as soon as starts a time clause.'],
+['Steps: (1) wash the rice · (2) boil the water · (3) add the rice. Which sentence shows steps 2 and 3 correctly?',['When the water boils, add the rice.','Add the rice, when the water boils.','When, the water boils add the rice.','The water boils. When add the rice.'],0,'Time clause first + comma, then the step.'],
+['What does a process paragraph explain?',['How two things are similar','How to do something step by step','The kinds of something','Your opinion about a topic'],1,'Process = steps in time order.']
+]}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='eng215-mid';let A={};try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const ALL=S.flatMap(s=>s.quiz.map((q,i)=>({k:s.id+'-'+i,s,q,i})));
+$('qn').textContent=ALL.length+' quiz questions';
+$('chips').innerHTML=S.map((s,i)=>`<a href="#${s.id}">${i+1}. ${esc(s.t)}</a>`).join('')+'<a href="#end">Score</a>';
+function perm(key,n){let h=2166136261;for(const ch of key){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}const p=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=Math.imul(h^(h>>>13),1103515245)+12345>>>0;const j=h%(i+1);[p[i],p[j]]=[p[j],p[i]]}return p}
+function qcard(it){const [q,o,c,w]=it.q,got=A[it.k],done=got!==undefined,P=perm(it.k,o.length),cp=P.indexOf(c);
+ return `<div class="card" id="c-${it.k}"><p class="q"><small>Question ${it.i+1} of ${it.s.quiz.length}</small>${esc(q)}</p><div class="opts">${P.map((k,pos)=>{let cl='';if(done){if(k===c)cl=' ok';else if(k===got)cl=' bad'}return `<button class="opt${cl}" data-k="${it.k}" data-o="${k}" ${done?'disabled':''}><span class="k">${'ABCD'[pos]}</span><span>${esc(o[k])}</span></button>`}).join('')}</div>${done?`<div class="fb ${got===c?'right':'wrong'}"><b>${got===c?'Correct.':'Not quite. The answer is '+'ABCD'[cp]+'.'}</b> ${esc(w)}</div>`:''}</div>`}
+function secScore(s){const its=ALL.filter(x=>x.s===s),an=its.filter(x=>A[x.k]!==undefined);return [an.filter(x=>A[x.k]===x.q[2]).length,an.length,its.length]}
+$('main').innerHTML=S.map(s=>`<section class="sec" id="${s.id}"><header><p class="n">${esc(s.n)}</p><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p></header>
+<h3 class="part">Rules and examples</h3>${s.lesson}
+<h3 class="part"><span>Questions from the slides, solved</span><button class="btn" data-all="${s.id}">Show all answers</button></h3>
+${s.solved.map(x=>`<div class="sq"><div class="ref">${esc(x.r)}</div><p class="qq">${esc(x.q)}</p>${x.o?`<div class="opts2">${x.o.map(esc).join('<br>')}</div>`:''}<details><summary>Show answer</summary><div class="ans">${x.a}</div></details></div>`).join('')}
+<h3 class="part"><span>Quiz</span><span class="qs" id="s-${s.id}"></span></h3><div class="qz">${ALL.filter(x=>x.s===s).map(qcard).join('')}</div></section>`).join('');
+function stats(){const an=ALL.filter(x=>A[x.k]!==undefined),ok=an.filter(x=>A[x.k]===x.q[2]).length;
+ $('pct').textContent=an.length?Math.round(ok/an.length*100)+'%':'0%';$('cnt').textContent=`${ok} correct, ${an.length} of ${ALL.length} answered`;$('bar').style.width=(an.length/ALL.length*100)+'%';
+ S.forEach(s=>{const [o,a,n]=secScore(s);$('s-'+s.id).textContent=`${o} / ${n} correct`});
+ $('end').innerHTML=`<div class="end" id="endc"><h2>${an.length===ALL.length?'All quizzes done':'Your quiz score'}</h2><div class="big">${an.length?Math.round(ok/an.length*100):0}%</div><p>${ok} correct out of ${an.length} answered (${ALL.length} questions in total).</p><p>${S.map((s,i)=>{const[o,a,n]=secScore(s);return `Part ${i+1}: ${o}/${n}`}).join(' · ')}</p></div>`}
+$('main').addEventListener('click',e=>{const al=e.target.closest('[data-all]');if(al){const sec=$(al.dataset.all),ds=[...sec.querySelectorAll('.sq details')],open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);al.textContent=open?'Hide all answers':'Show all answers';return}
+ const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=b.dataset.k;A[k]=+b.dataset.o;save();const it=ALL.find(x=>x.k===k);const t=document.createElement('div');t.innerHTML=qcard(it);$('c-'+k).replaceWith(t.firstElementChild);stats();$('c-'+k).querySelector('.fb').scrollIntoView({block:'nearest'})});
+let arm=0;$('reset').onclick=()=>{const b=$('reset');if(!arm){arm=1;b.textContent='Tap again to clear';setTimeout(()=>{arm=0;b.textContent='Start quizzes again'},4000);return}arm=0;b.textContent='Start quizzes again';A={};save();S.forEach(s=>{const z=$(s.id).querySelector('.qz');z.innerHTML=ALL.filter(x=>x.s===s).map(qcard).join('')});stats()};
+stats();
+}
+</script>
+</body>
+</html>
