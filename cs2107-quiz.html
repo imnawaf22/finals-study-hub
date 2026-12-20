@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS2107 All Questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14211c,#e6efea);--soft:light-dark(#4b5d55,#a9bab2);--green:light-dark(#0e6b4f,#1f8f6b);--deep:light-dark(#0a4d39,#0b2a20);--tint:light-dark(#eaf4ef,#16241e);--line:light-dark(#cfe0d7,#26382f);--coral:light-dark(#d9482f,#ff7a5f);--ok:light-dark(#0e7a4d,#3fcf8e);--bad:light-dark(#c2361f,#ff7a5f);--card:light-dark(#ffffff,#132019)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:900px;margin:0 auto}
+.top{background:var(--deep);color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px)}
+.top h1{font-size:clamp(28px,4.5vw,44px)}
+.top p{color:#d6ebe2;margin:10px 0 0;max-width:62ch}
+.top a{color:#fff}
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.stat{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.stat .n{font-family:Lexend,sans-serif;font-weight:700;font-size:20px;color:var(--green)}
+.prog{height:8px;background:var(--tint);border-radius:99px;margin:8px 0;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--coral);width:0;transition:width .3s}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--green);background:transparent;color:var(--green);font-weight:700;cursor:pointer}
+.btn[aria-pressed=true],.btn.fill{background:var(--green);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
+.chips a{flex:none;min-height:34px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
+main{padding:20px max(5vw,16px) 40px}
+.ch{margin:28px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ch h2{font-size:clamp(22px,3vw,28px);color:var(--green)}
+.ch span{color:var(--soft);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,24px);margin-bottom:14px}
+.q{font-family:Lexend,sans-serif;font-weight:600;font-size:clamp(18px,2.2vw,21px);line-height:1.35;margin:0 0 14px}
+.q small{display:block;font-family:"Source Sans 3",sans-serif;font-weight:600;color:var(--soft);font-size:14px;margin-bottom:4px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--green)}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tint);font-weight:700;font-family:Lexend,sans-serif;font-size:14px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--tint)}
+.fb b{font-family:Lexend,sans-serif}
+.fb.right b{color:var(--ok)}.fb.wrong b{color:var(--bad)}
+.hide{display:none}
+.end{background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;margin-top:24px}
+.end .big{font-family:Lexend,sans-serif;font-weight:700;font-size:44px;color:var(--green)}
+footer{padding:22px max(5vw,16px);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <h1>CS2107: all practice questions</h1>
+ <p>All 55 questions from the CS2107 Final Review on one page, grouped by chapter. Pick an answer to see right away whether it is correct and why. Your answers are saved in this browser.</p>
+ <p><a href="cs2107.html">Back to the key points</a></p>
+</div></header>
+<div class="sticky"><div class="wrap">
+ <div class="stat"><span><span class="n" id="pct">0%</span> &nbsp;<span id="cnt">0 of 55 answered</span></span>
+ <div class="tools"><button class="btn" id="wrong" aria-pressed="false">Show only wrong</button><button class="btn" id="reset">Start again</button></div></div>
+ <div class="prog"><i id="bar"></i></div>
+ <nav class="chips" id="chips" aria-label="Chapters"></nav>
+</div></div>
+<main><div class="wrap" id="list"></div><div class="wrap" id="end"></div></main>
+<footer><div class="wrap">Questions taken from the CS2107 Final Review page. They are for revision only and are not the questions on the final exam.</div></footer>
+<script>
+{
+const T=[
+{id:'bi',n:'Business of Information',ch:'Chapter 1',s:'What information management is, how information flows, and why it matters to a business.',p:[
+['Information Management (IM)','Collecting, storing, managing and distributing information so the right information reaches the right people at the right time.'],
+['Four information flows','Downward: directives and policies from top to lower levels. Upward: feedback and reports to managers. Horizontal: between peers or departments. Diagonal: across levels and departments, bypassing the hierarchy.'],
+['Barriers to information flow','Organizational silos, lack of technology, cultural factors and information overload.'],
+['Structured vs unstructured data','Structured data is organized and easily searchable (sales records in tables). Unstructured data has no predefined form (emails, reviews, images, social media posts).'],
+['Information lifecycle','Creation → Storage → Usage → Archiving → Disposal.'],
+['Information systems','ERP integrates business processes across departments; CRM manages customer interactions; SCM optimizes the supply chain.'],
+['Common IM challenges','Information overload, data security and data accuracy; also data silos, low data quality and weak governance.'],
+['Effective vs poor IM','Effective IM gives easy data access, data-driven decisions, streamlined processes and better collaboration. Without it: intuition-based decisions, duplicated effort, silos and delays.'],
+['Information governance and security','Governance is the framework of policies and controls for handling information ethically, lawfully and securely. Common threats: hacking, phishing, ransomware.']]},
+{id:'ba',n:'Business Analytics',ch:'Chapter 2',s:'Using data and quantitative methods to drive decisions.',p:[
+['Business Analytics','The use of data, statistical analysis and quantitative methods to drive decision-making and improve performance.'],
+['Four types of analytics','Descriptive: what happened? Diagnostic: why did it happen? Predictive: what could happen? Prescriptive: what should we do?'],
+['Examples to remember','Descriptive: monthly sales reports. Diagnostic: reasons for a sales drop or churn. Predictive: forecasting next quarter. Prescriptive: recommending products or optimizing campaigns.'],
+['Key components','Data collection → data processing (cleaning, transformation, integration) → data analysis → data visualization → decision-making.'],
+['Data sources','Internal: CRM, ERP, transactional systems. External: social media, market research, IoT devices.'],
+['Tools','Excel for basic analysis, R/Python for advanced statistics and ML, SAS for enterprise analytics, and Hadoop, Spark and NoSQL for big data.'],
+['ROI (Return on Investment)','A financial measure of an initiative: ROI = (net profit ÷ cost of investment) × 100%.'],
+['Challenges','Data quality issues, privacy concerns, skill gaps (lack of skilled professionals) and integration with existing systems.']]},
+{id:'dq',n:'Data Quality',ch:'Chapter 3',s:'Data is high quality when it is free of defects that hurt business processes and fits its purpose.',p:[
+['Six dimensions','Accuracy, completeness, consistency, validity, timeliness, uniqueness.'],
+['Dimension examples','A wrong phone number breaks accuracy; dates stored in several formats break consistency; "ahmed@" is invalid; stock shown but shelves empty breaks timeliness; duplicate IDs break uniqueness.'],
+['Three key principles','Suitability to purpose: meets the business need. Balance: the cost of improving quality must pay off (ROI). Prioritization: fix the critical issues first.'],
+['Data stewards','People responsible for data quality, accuracy and consistency: they define reliable sources, set validation rules and profile data.'],
+['Defect categories','Referential integrity, uniqueness, cardinality, formatting errors, incomplete data, incorrect data and spelling errors.'],
+['Data profiling','A pre-assessment that analyses data to find rule violations such as duplicates, out-of-range values and missing key attributes.'],
+['Quality scoring','Set rules, score conformance (95 of 100 records pass = 95%), then aggregate the scores.'],
+['Sources of poor quality','Entry, process, identification, integration, usage, aging (data becoming outdated) and organizational quality.'],
+['Impact of poor quality','Inefficient operations, poor decisions, reduced customer trust, compliance risks and missed opportunities.']]},
+{id:'db',n:'Databases and Data Warehouses',ch:'Chapter 4',s:'How databases are designed and organized, and how a data warehouse supports decisions.',p:[
+['Database and DBMS','A database is an organized collection of information that can be easily accessed, managed and updated. A DBMS is the software to create, manage and access it.'],
+['Data hierarchy','Bit → Character → Field → Record → File → Database.'],
+['Design steps','Requirements specification → Conceptual design → Logical design (e.g. relational) → Physical design (for a platform such as Oracle or SQL Server).'],
+['ER model','Entity (rectangle), attribute (oval), relationship (diamond).'],
+['Relational model','Data in tables (relations) of rows (tuples) and columns (attributes); keys uniquely identify rows (primary vs alternate, simple vs composite).'],
+['Physical vs logical view','Physical: how data is stored on disk. Logical: how data appears to users; there can be many logical views of the same data.'],
+['DBMS components','The database engine (heart of the DBMS: storage, manipulation, retrieval), data definition, data manipulation (SQL), application generation, data administration (DBA).'],
+['Data warehouse','Data collected to support decision-making and BI, held in multidimensional form. Characteristics: subject oriented, integrated, time variant, type of data, purpose.'],
+['ETL','Extraction (collect from sources) → Transformation (make the data meet the warehouse\'s needs) → Loading (transfer into the warehouse).']]},
+{id:'mdm',n:'Master Data Management',ch:'Chapter 5',s:'Creating one trusted source for core business entities.',p:[
+['What MDM is','Creating a single, accurate, authoritative source of critical business data such as customers and products, independent of any one application.'],
+['Master, transactional, reference data','Master: core entities that rarely change (customers, products, employees). Transactional: day-to-day events (orders, payments). Reference: standard lists (country codes, currencies).'],
+['Methods of use','Collaborative, operational (real-time trusted source) and analytical (cleaner reports).'],
+['Logical architecture','Data sources → Data integration layer → Master data hub (central clean, standardized data) → Governance and security → Publishing and consumption layer.'],
+['Implementation steps','Plan and assess → Data modeling → Data integration → Data governance → Deployment → Monitoring and maintenance.'],
+['Data governance pillars','Policies, stewardship (data stewards maintain quality) and audits.'],
+['MDM vs data warehouse','MDM fixes data before it is used and is real-time; a warehouse stores historical data for trends and fixes data after loading.'],
+['Benefits','Better data quality (no duplicates), a single source of truth, compliance and more efficient processes.']]},
+{id:'sp',n:'Data Stream Processing',ch:'Chapter 7',s:'Handling continuous, real-time data as it is created.',p:[
+['Definition','Processing continuous, real-time data as it arrives instead of collecting it all first. Examples: social media feeds, IoT sensors, financial transactions.'],
+['Batch vs stream','Batch: finite stored data, higher latency (minutes to hours), cheaper for large data, easy to recover (payroll, billing, daily reports). Stream: continuous data, low latency (seconds or milliseconds), higher cost, needs sophisticated recovery (fraud detection, IoT).'],
+['Characteristics of streams','High velocity, continuous and unbounded, time-sensitive, heterogeneous sources.'],
+['Tools to match','Apache Kafka for high-velocity streams; Apache Spark Streaming for endless streams Hadoop cannot handle; Apache Storm for low-latency time-sensitive data; Apache NiFi for data in many formats and protocols.'],
+['Challenges','High-speed data, low latency, memory and storage (limited memory for unbounded streams), and data quality (noisy or incomplete data).'],
+['Key components','Data ingestion (collect from sources) → Stream processing engine (process in real time) → Storage → Analytics and visualization.'],
+['Applications','Fraud detection, IoT and predictive maintenance, social media analytics, e-commerce recommendations, healthcare monitoring, smart-city traffic.']]},
+{id:'dv',n:'Data Virtualization',ch:'Chapter 8',s:'A unified, virtual view of data from many sources without moving it.',p:[
+['Definition','A data integration technique that gives a unified, virtual view of data from multiple sources; data stays in its original location.'],
+['Why it is needed','Data sits in silos across databases, cloud and files. Traditional ETL and warehousing move data first, causing delays and cost and leaving data outdated.'],
+['Benefits','Faster time-to-market (real-time access), improved data quality, reduced costs (no replication or extra storage), agility and flexibility.'],
+['How it works','Data sources → the virtualization layer in the middle (connects, transforms, optimizes) → consuming applications such as BI, analytics and reporting tools.'],
+['Architecture','Data sources; the data virtualization engine (core: abstracts, transforms, optimizes); metadata management (definitions, relationships, lineage); security and governance.'],
+['Use cases','Real-time analytics and reporting, data science and ML, cloud and hybrid integration, Customer 360 (single customer view).'],
+['Big data and blockchain','Supports Hadoop, Spark and NoSQL. With blockchain it adds immutable, tamper-proof data, transparency and decentralized access.'],
+['Tools and vendors','Denodo, Red Hat JBoss Data Virtualization, IBM InfoSphere Federation Server. To choose a vendor, look at capabilities, experience and support.']]},
+{id:'obd',n:'Operational Big Data',ch:'Chapter 8',s:'Large-scale systems optimized for real-time CRUD, and the NoSQL stores behind them.',p:[
+['Operational big data','Large-scale systems optimized for real-time CRUD (Create, Read, Update, Delete), as in social media apps.'],
+['The 5 Vs','Volume (amount), Velocity (speed), Variety (structured, semi-structured, unstructured), Veracity (accuracy and reliability), Value (useful insight).'],
+['OLTP vs OLAP','OLTP: fast, small, real-time transactions, high concurrency, ACID. OLAP: complex queries over history for trends and reporting.'],
+['SQL vs NoSQL','SQL: relational, predefined schema, complex queries, ACID, vertical scaling. NoSQL: flexible schema-less design, unstructured data, horizontal scaling, high performance.'],
+['ACID','Atomicity, Consistency, Isolation, Durability: transactions are processed reliably.'],
+['Hash table limits','Fast O(1) lookup, but limited scalability, no persistence (data lost on a crash) and poor concurrency (one user at a time).'],
+['Key-value stores','A unique key maps to a value. Fast and simple, scales horizontally; limited queries and no relationships. Used for caching and sessions (Redis, DynamoDB).'],
+['Document stores','Semi-structured documents in JSON or XML with nested key-value pairs and flexible schemas. Used for catalogs and profiles (MongoDB, Couchbase).'],
+['Column stores','Row keys plus column families; suited to time-series, IoT and analytics with heavy writes (Cassandra).']]},
+{id:'hd',n:'Analytical Big Data: Hadoop',ch:'Chapter 9',s:'Finding hidden patterns in large data, and the Hadoop framework that makes it scalable.',p:[
+['Big data analytics','Finding hidden patterns in large data sets. It has two parts: data management and data analysis.'],
+['Batch vs stream technologies','Batch processing analyses data at rest (Hadoop, Spark batch). Stream processing analyses data in motion (Kafka, Spark Streaming).'],
+['Hadoop','An open-source, Java-based framework for storing and processing very large data sets across a distributed cluster.'],
+['Core components','HDFS: distributed storage, splits files into blocks and replicates them for fault tolerance. MapReduce: parallel processing. YARN: manages resources and schedules jobs. Common Utilities: shared libraries for the other modules.'],
+['MapReduce phases','Map: filtering and sorting. Reduce: aggregation and summarization.'],
+['Advantages','Scalable (add nodes), cost-effective (commodity hardware), flexible (all data types), fast (parallel), resilient (replication), open source, works with Spark, Hive, HBase.'],
+['Disadvantages','Security concerns, not fit for small data, vulnerable by nature, high learning curve, complex setup and maintenance.'],
+['Applications','Healthcare (clinical and genomic data), retail (customer behaviour, targeted marketing), finance, manufacturing, telecom, government, education.']]},
+{id:'gd',n:'Graph Databases',ch:'Chapter 10',s:'Databases built for data whose relationships matter most.',p:[
+['Key components','Nodes are entities; edges are the relationships between them; properties are key-value pairs on both nodes and edges.'],
+['Advantages','Flexible schema, efficient handling of complex relationships, intuitive modeling.'],
+['Index-free adjacency','Each node points to its neighbours, so you hop from node to node without an index lookup; each hop replaces a join.'],
+['Property graph model','Directed and multirelational graphs; relationships are explicit, have direction and can carry properties. Neo4j adds node labels to group nodes.'],
+['Compared with relational','Relational databases are optimized for aggregation and use tables and SQL. Graph databases are optimized for connections and use Cypher, Gremlin or SPARQL.'],
+['Use cases','Social networks, recommendation engines, fraud detection.'],
+['Technologies','Neo4j, Amazon Neptune, ArangoDB, OrientDB.']]},
+{id:'cc',n:'Cloud Computing',ch:'Chapter 11',s:'Computing resources delivered over the internet as services.',p:[
+['Definition','Delivery of computing resources (processing, storage, software) over the internet as services, paid for on demand.'],
+['Service models and users','SaaS: applications for end users. PaaS: components and services for application developers. IaaS: computation, network, storage for system administrators.'],
+['Public vs private clouds','Public: sold pay-as-you-go to the public (AWS, Azure, AppEngine). Private: internal data centers of an organization.'],
+['Utility computing','Pay-as-you-go. Illusion of infinite resources, no up-front cost, pay short-term. Cost associativity: 1000 machines for 1 hour = 1 machine for 1000 hours.'],
+['Virtualization','Virtual resources abstract from physical ones. It eases administration, improves scalability and increases stability and fault tolerance.'],
+['Computation virtualization','Instruction-set VM (Amazon EC2, Xen), byte-code VM (Microsoft Azure, CLR VM with automatic load balancing), framework VM (Google AppEngine).'],
+['Cloud characteristics','Compute power is elastic only if the workload is parallelizable. Data is replicated over long distances, so full ACID is hard. Data sits on an untrusted host.'],
+['Economics and challenges','Cloud is about 5–7x cheaper than in-house. Challenges: functionality vs cost, manageability, scalability, privacy and security.']]},
+{id:'mbi',n:'Modern Business Intelligence',ch:'Chapter 12',s:'Tools and techniques to collect, analyse and present data for better decisions.',p:[
+['BI and modern BI','BI uses tools to collect, combine, analyse and display data for better decisions. Modern BI adds AI and ML for deeper, predictive insights.'],
+['Self-service analytics','Business users analyse data and build reports themselves, without relying on IT.'],
+['Benefits','Improved decision-making, increased efficiency (automated data collection and reporting), collaboration, competitive advantage.'],
+['Challenges','Data quality, user adoption, integration complexity.'],
+['BI architecture','Data warehouse, business analytics, business performance management (BPM) and a user interface such as a dashboard.'],
+['Automated decision systems','A rule-based system that solves a repetitive managerial problem, such as simple loan approval.'],
+['BI governance','Identifying and prioritizing BI projects using ROI and TCO (cost-benefit analysis).'],
+['Real-time BI and acquiring BI','Business Activity Management tracks KPIs in real time. Building BI gives control but is costly; buying is faster but less customizable.']]},
+{id:'ag',n:'Agile Practices',ch:'Chapter 13',s:'Flexible project management in short iterations that adapt to feedback.',p:[
+['What Agile is','Working in short iterations and adapting to change and customer feedback, instead of planning everything upfront. Agile Manifesto, 2001.'],
+['Key principles','Customer collaboration over contracts; responding to change over a rigid plan; working solutions over documentation; individuals over processes and tools.'],
+['Scrum','Work in time-boxed sprints of 1–4 weeks. Scrum Master: facilitates and removes obstacles. Product Owner: defines and prioritizes the backlog.'],
+['Kanban','A visual board (To Do, In Progress, Done) with WIP limits on how many tasks can be in progress at once.'],
+['Lean','Maximize value by eliminating waste.'],
+['Practices','Iterative development, cross-functional teams, daily stand-ups, MoSCoW prioritization (Must, Should, Could, Won\'t have).'],
+['Benefits and challenges','Flexibility, collaboration, speed (MVP in weeks), quality. Challenges: resistance to change, balancing agility with compliance, scaling.'],
+['Tools and trends','Jira and Trello (tasks), Slack and Teams (communication), Confluence and Notion (documents). Trends: AI-driven Agile, DevSecOps.']]},
+{id:'ocm',n:'Organizational Change Management',ch:'Chapter 14',s:'Moving an organization and its people from the current state to a new one.',p:[
+['Definition','An approach to transitioning an organization, including its people, from the current state to a new state.'],
+['Top challenges','Resistance from people, office politics, team dysfunction, hard conversations with leaders, uncertainty about the future.'],
+['5 pillars of change','Communication, sponsorship (leadership support), stakeholder management, readiness, training and transition.'],
+['Sponsorship','Sponsors build commitment and set directives. Without leadership support, change often fails.'],
+['Readiness for change','Assess people, culture, processes and strategic alignment; set up a change team; celebrate early wins to build momentum.'],
+['Human side of change','Awareness → Understanding → Ownership → Acceptance → Success, reinforced through training.'],
+['Culture','The shared values, beliefs and behaviours: "how things are done around here".'],
+['Methodologies vs strategies','Methodologies give structured approaches; strategies are specific plans for the people side of change.']]}
+];
+const Q=[
+['bi','A sales employee sends a weekly performance report to her supervisor. Which type of information flow is this?',['Downward flow','Upward flow','Horizontal flow','Diagonal flow'],1,'Upward flow goes from lower to higher levels and carries feedback and reports.'],
+['bi','The marketing team works directly with the sales team on a campaign. Which information flow does this show?',['Horizontal flow','Downward flow','Upward flow','External flow'],0,'Horizontal flow happens between peers or departments and enables collaboration.'],
+['bi','Departments that keep information to themselves and do not share it create which barrier to information flow?',['Information overload','Lack of technology','Organizational silos','Diagonal flow'],2,'Organizational silos are a barrier because information stays inside one department.'],
+['bi','Which stage of the information lifecycle comes immediately after Usage?',['Creation','Storage','Disposal','Archiving'],3,'The order is Creation → Storage → Usage → Archiving → Disposal.'],
+['ba','Which type of analytics answers the question "Why did it happen?"',['Descriptive','Diagnostic','Predictive','Prescriptive'],1,'Diagnostic analytics looks for the root cause of past events, such as a drop in sales.'],
+['ba','An online store recommends personalized products to each customer. Which type of analytics is this?',['Prescriptive','Descriptive','Diagnostic','Predictive'],0,'Prescriptive analytics recommends actions to reach a desired outcome.'],
+['ba','A project costs 100,000 SAR and brings a net profit of 25,000 SAR. What is its ROI?',['4%','75%','25%','125%'],2,'ROI = net profit ÷ cost × 100% = 25,000 ÷ 100,000 × 100% = 25%.'],
+['dq','A table stores dates as 16-09-2025, 09/16/25 and 2025/9/16. Which data quality dimension is violated?',['Accuracy','Uniqueness','Timeliness','Consistency'],3,'Storing the same kind of value in different formats breaks consistency.'],
+['dq','Which data quality principle says the effort and cost of improving quality must give a measurable benefit?',['Balance','Prioritization','Suitability to purpose','Validity'],0,'The Balance principle makes sure quality work pays off (ROI).'],
+['dq','Customer records that were correct years ago are now out of date. Which source of poor data quality is this?',['Entry quality','Aging quality','Integration quality','Process quality'],1,'Aging quality is the degradation of data over time.'],
+['db','Which step of database design adapts the logical schema to a specific platform such as Oracle or SQL Server?',['Requirements specification','Conceptual design','Physical design','Logical design'],2,'Physical design customizes the logical schema for a particular platform.'],
+['db','In ETL, which step makes sure the data meets the data warehouse\'s needs?',['Extraction','Loading','Indexing','Transformation'],3,'Transformation processing prepares the data for the warehouse.'],
+['db','In an ER diagram, which symbol represents a relationship?',['Diamond','Rectangle','Oval','Triangle'],0,'Rectangle = entity, oval = attribute, diamond = relationship.'],
+['mdm','Country codes and currency types are examples of which type of data?',['Master data','Transactional data','Reference data','Derived data'],2,'Reference data is a standard list used for classification and validation.'],
+['mdm','In the MDM logical architecture, which layer shares master data with applications and analytics tools?',['Data integration layer','Publishing and consumption layer','Data sources','Master data hub'],1,'The publishing and consumption layer delivers the master data to apps and analytics.'],
+['mdm','Which three pillars make up data governance in MDM?',['Policies, stewardship and audits','Extraction, transformation and loading','Volume, velocity and variety','Plan, deploy and monitor'],0,'Data governance rests on policies, stewardship and audits.'],
+['sp','Which characteristic of data streams describes data arriving in many formats, from many devices and protocols?',['High velocity','Time-sensitive','Continuous and unbounded','Heterogeneous sources'],3,'Heterogeneous sources means the data is varied, so flexible tools are needed.'],
+['sp','Which of these is a typical batch processing use case?',['Fraud detection','Payroll processing','Live traffic monitoring','IoT sensor alerts'],1,'Payroll, billing and daily reports run on stored data at scheduled times.'],
+['sp','Which key component of a stream processing system processes the data in real time?',['Data ingestion','Storage','Stream processing engine','Visualization'],2,'The stream processing engine does the real-time processing.'],
+['sp','Which tool is linked with low-latency processing of time-sensitive data such as fraud alerts?',['Apache Storm','Apache NiFi','Microsoft Excel','Apache Hive'],0,'Apache Storm is a low-latency system that acts before the data expires.'],
+['sp','How does fault tolerance differ between batch and stream processing?',['Stream processing never fails','Both are equally easy to recover','Batch processing cannot be recovered','Batch is easy to reprocess; stream needs sophisticated recovery'],3,'Stored batch data can be reprocessed; continuous streams need more complex recovery.'],
+['sp','Noisy or incomplete incoming data is which challenge of stream processing?',['Data quality','Low latency','High-speed data','Memory and storage'],0,'Dealing with noisy or incomplete data is the data quality challenge.'],
+['dv','Which benefit of data virtualization means a fast response to changing business needs?',['Reduced costs','Improved data quality','Increased agility and flexibility','Data replication'],2,'Agility and flexibility support rapid response and digital transformation.'],
+['dv','Why are traditional ETL and data warehousing not suited to real-time access?',['They do not support SQL','Data must be moved and processed first, so it becomes outdated','They cannot store large data','They only work in the cloud'],1,'Moving and processing data first causes delays.'],
+['dv','When choosing a data virtualization vendor, checking past projects and client feedback is part of which factor?',['Vendor experience and expertise','Vendor support and services','Vendor capabilities and features','Vendor pricing only'],0,'Experience and expertise covers past projects, client feedback and technical knowledge.'],
+['dv','In data virtualization, where does the data stay?',['In a new central warehouse','On each user\'s device','In a staging area','In its original location'],3,'The virtual layer connects to the sources; the data is not moved or copied.'],
+['dv','Which use case of data virtualization helps with gradual cloud migration by combining cloud and on-premises sources?',['Customer 360','Cloud and hybrid integration','Data science and ML','Real-time reporting'],1,'Cloud and hybrid integration simplifies joining cloud and on-premises data.'],
+['obd','On Instagram, editing your bio is which CRUD operation?',['Create','Read','Update','Delete'],2,'Changing existing data is an Update.'],
+['obd','Which "V" of big data refers to having structured, semi-structured and unstructured data?',['Variety','Volume','Velocity','Value'],0,'Variety is about the many data types and sources.'],
+['obd','After a crash, all the data in a traditional hash table is lost. Which limitation is this?',['Scalability','Concurrency','Persistence','Lookup speed'],2,'Persistence: data vanishes after crashes, like whiteboard notes being erased.'],
+['obd','Starbucks headquarters analyses millions of sales records to find which drinks sell best in winter. Which system type is this?',['OLTP','OLAP','CRUD','Key-value cache'],1,'OLAP analyses historical data for trends and patterns.'],
+['obd','Which NoSQL type has low query flexibility and is best for caching and sessions?',['Document store','Column store','Graph database','Key-value store'],3,'Key-value stores are very fast but offer limited query flexibility.'],
+['obd','Which scaling approach do SQL databases traditionally use?',['Vertical scaling','Horizontal scaling','No scaling','Graph scaling'],0,'SQL databases scale vertically (a bigger server); NoSQL scales horizontally (more servers).'],
+['hd','Which Hadoop disadvantage means a beginner needs to know Java, MapReduce and the ecosystem?',['Security concerns','Not fit for small data','High learning curve','Vulnerable by nature'],2,'The high learning curve makes Hadoop hard for beginners.'],
+['hd','Apache Kafka analyses which kind of data?',['Data at rest','Data in motion','Archived data only','Printed records'],1,'Stream technologies such as Kafka analyse data in motion as it arrives.'],
+['hd','Which Hadoop advantage comes from using commodity hardware?',['Cost-effective','Flexible','Compatible','Open-source'],0,'Commodity hardware reduces infrastructure costs.'],
+['hd','Which field uses big data analytics to monitor network performance and customer usage?',['Education','Retail','Healthcare','Telecommunications'],3,'Telecommunications monitors networks and improves service quality.'],
+['hd','In MapReduce, which phase does the filtering and sorting?',['Reduce','Map','Load','Shuffle-out'],1,'Map filters and sorts; Reduce aggregates and summarizes.'],
+['gd','What does "index-free adjacency" mean in a graph database?',['Every query needs a full index scan','Nodes have no relationships','Neighbouring nodes are found without an index lookup','Data is stored in tables'],2,'Each node points directly to its neighbours, so a hop replaces a join.'],
+['gd','In Neo4j, what are node labels used for?',['Semantically grouping nodes into categories','Storing the direction of a relationship','Encrypting node data','Joining tables'],0,'A node can have zero, one or more labels that categorize it.'],
+['gd','Relational databases are optimized for aggregation. What are graph databases optimized for?',['Printing reports','Fixed schemas','Batch processing','Connections between data'],3,'Graph databases excel when relationships are complex and numerous.'],
+['cc','Which cloud service model is used directly by end users through a user interface?',['IaaS','PaaS','SaaS','Bare metal'],2,'SaaS delivers applications over the internet to end users.'],
+['cc','Which type of computation virtualization does Google AppEngine use?',['Instruction-set VM','Byte-code VM','Framework VM','No virtualization'],2,'AppEngine and Force.com use framework VMs.'],
+['cc','Why is it hard to keep full ACID guarantees in the cloud?',['Data is replicated across large geographic distances','Cloud data is never stored','The cloud has no networks','SQL is not allowed'],0,'Large-scale replication makes ACID hard; analytics rarely needs full ACID.'],
+['cc','According to the slides, about how much cheaper is cloud computing than traditional in-house computing?',['No difference','5–7 times cheaper','100 times cheaper','2 times more expensive'],1,'Large data centers make cloud computing roughly 5–7x cheaper.'],
+['mbi','Which component of a BI system monitors and analyses business performance?',['Data warehouse','User interface','Business analytics','Business performance management (BPM)'],3,'BPM is the component for monitoring and analysing performance.'],
+['mbi','What does Business Activity Management do in real-time BI?',['Monitors business activities in real time and tracks KPIs','Stores data only once a year','Replaces the data warehouse','Removes the need for dashboards'],0,'It tracks KPIs and supports quick decisions.'],
+['mbi','What is the main trade-off of developing a BI system from scratch?',['Fast and cheap, but no control','More control and customization, but expensive and time-consuming','No customization at all','It cannot use a data warehouse'],1,'Building in-house gives control; buying is faster but less customizable.'],
+['ag','What is the purpose of WIP limits in Kanban?',['To fix the sprint length','To list tasks by importance','To restrict how many tasks can be in progress at once','To remove the Product Owner'],2,'WIP limits keep the flow of work smooth and expose bottlenecks.'],
+['ag','In the MoSCoW method, what does the "C" stand for?',['Critical','Could have','Customer','Complete'],1,'Must have, Should have, Could have, Won\'t have (for now).'],
+['ag','How long does a Scrum sprint typically last?',['One to four weeks','One day','Six months','One year'],0,'Sprints are time-boxed iterations of one to four weeks.'],
+['ag','Which Agile framework aims to maximize value by eliminating waste?',['Scrum','Kanban','DevSecOps','Lean'],3,'Lean removes activities that add no value to the customer.'],
+['ocm','Which of these is NOT one of the 5 pillars of successful change?',['Communication','Sponsorship','Outsourcing','Readiness'],2,'The pillars are communication, sponsorship, stakeholder management, readiness, and training and transition.'],
+['ocm','Which sequence shows the human side of change?',['Awareness → Understanding → Ownership → Acceptance → Success','Success → Acceptance → Awareness → Ownership','Ownership → Awareness → Success → Understanding','Understanding → Success → Ownership → Awareness'],0,'Awareness creates understanding, which leads to ownership, acceptance and success.'],
+['ocm','What often happens to a change initiative without leadership support?',['It finishes early','It needs no training','It gains automatic acceptance','It often fails'],3,'Sponsorship builds commitment; without it, change often fails.']
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='cs2107-all';let A={};try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+let onlyWrong=false;
+$('chips').innerHTML=T.map(t=>`<a href="#t-${t.id}">${esc(t.n)}</a>`).join('');
+function card(i){const q=Q[i],got=A[i],done=got!==undefined,n=Q.slice(0,i+1).filter(x=>x[0]===q[0]).length;
+ return `<div class="card${onlyWrong&&(!done||got===q[3])?' hide':''}" id="q${i}"><p class="q"><small>Question ${i+1}</small>${esc(q[1])}</p>
+ <div class="opts">${q[2].map((o,k)=>{let c='';if(done){if(k===q[3])c=' ok';else if(k===got)c=' bad'}return `<button class="opt${c}" data-i="${i}" data-k="${k}" ${done?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o)}</span></button>`}).join('')}</div>
+ ${done?`<div class="fb ${got===q[3]?'right':'wrong'}"><b>${got===q[3]?'Correct.':'Not quite. The answer is '+'ABCD'[q[3]]+'.'}</b> ${esc(q[4])}</div>`:''}</div>`}
+function draw(){
+ $('list').innerHTML=T.map(t=>{const ids=Q.map((q,i)=>i).filter(i=>Q[i][0]===t.id);if(!ids.length)return '';const an=ids.filter(i=>A[i]!==undefined),ok=an.filter(i=>A[i]===Q[i][3]).length;
+  const body=ids.map(card).join('');const vis=!onlyWrong||ids.some(i=>A[i]!==undefined&&A[i]!==Q[i][3]);
+  return `<section id="t-${t.id}"${vis?'':' class="hide"'}><div class="ch"><h2>${esc(t.n)}</h2><span>${esc(t.ch)} · ${ok}/${ids.length} correct</span></div>${body}</section>`}).join('');
+ stats()}
+function stats(){const an=Object.keys(A).filter(i=>Q[i]),ok=an.filter(i=>A[i]===Q[i][3]).length;
+ $('pct').textContent=an.length?Math.round(ok/an.length*100)+'%':'0%';$('cnt').textContent=`${ok} correct, ${an.length} of ${Q.length} answered`;$('bar').style.width=(an.length/Q.length*100)+'%';
+ $('end').innerHTML=an.length===Q.length?`<div class="end"><h2>All done</h2><div class="big">${Math.round(ok/Q.length*100)}%</div><p>You got ${ok} of ${Q.length} right. Press "Show only wrong" to go over your mistakes.</p></div>`:'';
+ if(onlyWrong&&!an.some(i=>A[i]!==Q[i][3]))$('list').innerHTML='<p>No wrong answers to show.</p>'}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i;A[i]=+b.dataset.k;save();
+ const sec=b.closest('section');const tmp=document.createElement('div');tmp.innerHTML=card(i);$('q'+i).replaceWith(tmp.firstElementChild);
+ const t=T.find(x=>x.id===Q[i][0]),ids=Q.map((q,j)=>j).filter(j=>Q[j][0]===t.id),ok=ids.filter(j=>A[j]===Q[j][3]).length;sec.querySelector('.ch span').textContent=`${t.ch} · ${ok}/${ids.length} correct`;stats();
+ $('q'+i).querySelector('.fb').scrollIntoView({block:'nearest'})});
+$('wrong').onclick=()=>{onlyWrong=!onlyWrong;$('wrong').setAttribute('aria-pressed',onlyWrong);draw()};
+let arm=0;$('reset').onclick=()=>{const b=$('reset');if(!arm){arm=1;b.textContent='Tap again to clear';setTimeout(()=>{arm=0;b.textContent='Start again'},4000);return}arm=0;b.textContent='Start again';A={};save();onlyWrong=false;$('wrong').setAttribute('aria-pressed','false');draw();scrollTo(0,0)};
+draw();
+}
+</script>
+</body>
+</html>
