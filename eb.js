@@ -14,8 +14,8 @@ function card(q,p,show,exam,i){const key=[q.id,p,show,exam,starOf(q),i].join();i
 const stat=l=>{let n=0,g=0;for(const q of l){const a=ansOf(q);if(a!=null){n++;if(a===q.a)g++}}return{n,g,t:l.length}};
 const match=q=>{const a=ansOf(q);return(!S.ch||q.ch===S.ch)&&(S.st==='all'||S.st==='new'&&a==null||S.st==='bad'&&a!=null&&a!==q.a||S.st==='star'&&starOf(q))&&(!S.s||S.s.toLowerCase().split(/\s+/).every(w=>q.txt.includes(w)))};
 const apply=()=>{ids=Q.filter(match).map(q=>q.id)};
-const TABS=[['all','Multiple Choice','pink'],['partb','Part B: Written','orange'],['rules','Rules Summary','blue'],['exam','Mock Exam','purple']];
-function nav(){$('#nav').innerHTML=HUB+TABS.map(([h,t,c])=>`<a href="${PP}${h}" style="${cv(c)}" ${h===S.tab?'aria-current="page"':''}>${t}</a>`).join('')}
+const TABS=[['all','Multiple Choice','pink'],['partb','Part B: Written','orange'],['rules','Rules Summary','blue'],['exam','Mock Exam','purple'],['#engmid','Question Bank (Mid Term)','green']];
+function nav(){$('#nav').innerHTML=HUB+TABS.map(([h,t,c])=>`<a href="${h[0]==='#'?h:PP+h}" style="${cv(c)}" ${h===S.tab?'aria-current="page"':''}>${t}</a>`).join('')}
 const sumBox=(c,open)=>`<details class="card sum" style="${cv(META[c][2])}" ${open?'open':''}><summary>${cn(c)} · Summary</summary><div>${RULES[c]}</div></details>`;
 function practice(){return `<section class="card hue top" style="--bg:#fdf0c6;--fg:#a01f3c"><div><h1>ENG213 Question Bank</h1><p style="max-width:62ch">مراجعة الفاينل للشباتر 6 إلى 10 بنفس شكل الاختبار: 60 سؤال اختيار من متعدد، و5 أسئلة مقالية كل واحد له 4 أجزاء. اضغط خيارك ويطلع لك التصحيح والسبب بالعربي.</p></div><div class="nums" id="tot"></div></section>
   <section class="chs" id="chs" aria-label="الشباتر"></section><div id="sumv"></div>
