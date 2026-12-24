@@ -2,7 +2,7 @@
 {
 const X={
 ch6:[
-['True or False: In data virtualization, data is physically moved to a central repository before it can be queried.',['True','False'],1,'غلط. في الـ DV البيانات تبقى في مكانها الأصلي، والطبقة الوسطى تعرضها بشكل افتراضي بدون نقل أو نسخ.'],
+['In data virtualization, what happens to the data when a user queries it?',['It is physically moved to a central repository first','It stays in its original source and is viewed through a virtual layer','It is copied into every consuming application','It is deleted after the query'],1,'في الـ DV البيانات تبقى في مكانها الأصلي، والطبقة الوسطى تعرضها بشكل افتراضي بدون نقل أو نسخ.'],
 ['A company wants dashboards that always show the latest data from its CRM, ERP and cloud storage without building a new warehouse. What is the best approach?',['Data virtualization','A nightly ETL job into a new data warehouse','Exporting data to Excel by hand','Deleting the old systems'],0,'يبي بيانات real-time من مصادر كثيرة بدون نسخ ولا warehouse جديد، وهذا بالضبط Data virtualization.'],
 ['Which DV benefit helps a company respond rapidly to changing business needs and supports digital transformation?',['Reduced costs','Increased agility and flexibility','Improved data quality','Data silos'],1,'Increased agility and flexibility = تجاوب سريع مع تغيّر احتياجات العمل + digital transformation.'],
 ['"Improved data quality" in data virtualization means ensuring data:',['Accuracy, completeness and consistency','Compression and encryption','Deletion and archiving','Replication and backup'],0,'السلايد: ensures data accuracy, completeness, and consistency.'],
@@ -11,13 +11,13 @@ ch6:[
 ['"Industry experience" and "project success stories" belong to which vendor selection criterion?',['Vendor Support and Services','Vendor Capabilities and Features','Vendor Experience and Expertise','Vendor Pricing'],2,'Experience and Expertise = Industry Experience + Project Success Stories.']
 ],
 ch7:[
-['True or False: In batch processing, data is stored first and processed later.',['True','False'],0,'صح. Batch: Data stored first, then processed. أما stream فيعالج البيانات أول ما توصل.'],
+['How is data handled in batch processing?',['Data is processed the moment it arrives','Data is stored first and processed later','Data is never stored','Data is processed only by sensors'],1,'Batch: Data stored first, then processed. أما stream فيعالج البيانات أول ما توصل.'],
 ['A smart watch alerts the hospital immediately when a patient’s heart rate becomes abnormal. Which application is this?',['Smart cities','Healthcare monitoring','E-commerce recommendations','Payroll'],1,'تنبيهات لحظية لعلامات المريض = Healthcare monitoring، وتحسّن سرعة الاستجابة للطوارئ.'],
 ['Which of the following is NOT one of the key components of data stream processing?',['Data ingestion','Stream processing engine','Data warehouse design','Analytics and visualization'],2,'المكوّنات الأربعة: Ingestion و Processing Engine و Storage و Analytics & Visualization.'],
 ['Noisy or incomplete sensor readings are which challenge of stream processing?',['Low latency','Data quality','High-speed data','Memory and storage'],1,'Data Quality = التعامل مع بيانات noisy أو incomplete.'],
 ['Which application reduces traffic congestion by 20–40% using live GPS data?',['Smart cities','Fraud detection','Social media analytics','IoT predictive maintenance'],0,'Smart Cities: optimize traffic flow using live GPS → congestion reduced by 20–40%.'],
 ['In Figure 7-2, the output of stream processing is usually a:',['Monthly printed report','Live report or dashboard','Backup tape','Paper invoice'],1,'Stream: Continuous Query → update DB / K-V store → Live Report / Dashboard. أما Batch فيطلع Report عادي.'],
-['True or False: Stream processing is usually cheaper than batch processing for large data.',['True','False'],1,'غلط. Batch أرخص للبيانات الكبيرة، و Stream أغلى لأن المعالجة شغّالة دايم.']
+['Why is stream processing usually more expensive than batch processing?',['Because it needs constant processing','Because it only works on small data','Because it stores data on paper','Because it cannot use the cloud'],0,'Stream أغلى لأن المعالجة شغّالة دايم (constant processing)، و Batch أرخص للبيانات الكبيرة.']
 ],
 ch8:[
 ['Viewing a friend’s story on Instagram is which CRUD operation?',['Create','Read','Update','Delete'],1,'المشاهدة = Read.'],
@@ -27,7 +27,7 @@ ch8:[
 ['Which ACID property guarantees that saved data is not lost even after a system crash?',['Atomicity','Consistency','Isolation','Durability'],3,'Durability = اللي انحفظ يبقى حتى لو صار عطل.'],
 ['Which database is the slide example for mobile app user profiles with offline sync?',['Redis','Cassandra','Couchbase','DynamoDB'],2,'Couchbase = document store لبروفايلات تطبيقات الجوال مع offline sync.'],
 ['According to the slides, Redis caching reduces database load by about:',['10%','35%','50%','90%'],3,'Redis in-memory caching reduces DB load by 90%.'],
-['True or False: Key-value stores support complex relationships between data.',['True','False'],1,'غلط. من عيوب الـ key-value: limited query flexibility و no relationship support.']
+['Which statement about key-value stores is correct?',['They support complex relationships between data','They have limited query flexibility and no relationship support','They are the most complex NoSQL model','They cannot scale horizontally'],1,'من عيوب الـ key-value: limited query flexibility و no relationship support. وهي أبسط نموذج وتتوسّع horizontally.']
 ],
 ch9:[
 ['Cleaning and preparing data happens in which stage of big data analytics?',['Identifying problem','Pre-processing data','Visualizing data','Designing data requirement'],1,'Pre-processing = تنظيف البيانات وتجهيزها قبل التحليل.'],
@@ -36,7 +36,7 @@ ch9:[
 ['CSV files and e-mails are classified as:',['Structured data','Semi-structured data','Unstructured data','Relational tables'],1,'الشكل: JSON و XML و CSV و TSV و E-mail = Semi-Structured.'],
 ['A 1 GB (1024 MB) file is stored in HDFS with 128 MB blocks. How many blocks?',['4','6','8','16'],2,'1024 ÷ 128 = 8 blocks.'],
 ['In the slide example, a job that takes one machine 4 hours takes 4 machines about:',['4 hours','2 hours','1 hour','16 hours'],2,'MapReduce يوزّع الشغل بالتوازي: 4 ÷ 4 = ساعة وحدة.'],
-['True or False: HDFS validates the schema while data is being dumped into it.',['True','False'],1,'غلط. HDFS: there is no schema validation while dumping data (WORM).'],
+['What happens to the schema when data is dumped into HDFS?',['HDFS validates the schema strictly','There is no schema validation while dumping data','Data must be converted to tables first','Only structured data is accepted'],1,'HDFS: there is no schema validation while dumping data، ويتبع WORM ويقبل أي نوع بيانات.'],
 ['Hadoop is compatible with which tools, according to its advantages?',['Spark, Hive and HBase','Excel, Word and PowerPoint','Neo4j, Cypher and Neptune','Gmail, Office 365 and EC2'],0,'Compatible: works with tools like Spark, Hive, and HBase.']
 ],
 ch10:[
@@ -44,7 +44,7 @@ ch10:[
 ['In the slide example, who does Robert follow directly?',['Sandra, James and Andrea','Charles and Sarah','Amit, Raj, Yang and Jane','Only Andrea'],0,'Robert → Sandra, James, Andrea (hop 1).'],
 ['In the slide example, which people are 3 hops away from Robert?',['Sandra and James','Charles, Sarah and Mei','Amit, Raj, Yang and Jane','Harry and Liz'],2,'Robert → Andrea → Charles → Amit, Raj, Yang, Jane.'],
 ['How do recommendation engines use graph databases?',['By storing prices in one table','By analyzing relationships between users and products','By deleting old users','By compressing images'],1,'Recommendation engines: analyze user behavior and preferences based on relationships between users and products.'],
-['True or False: A graph database is a type of NoSQL database.',['True','False'],0,'صح. الـ NoSQL يشمل key-value و document و column و graph، و Neo4j من أمثلة الـ NoSQL في الشكل.'],
+['A graph database is best classified as a type of:',['NoSQL database','Relational database','Spreadsheet','Data warehouse'],0,'الـ NoSQL يشمل key-value و document و column و graph، و Neo4j من أمثلة الـ NoSQL في الشكل.'],
 ['In the comparison table, which is a weakness of NoSQL databases?',['Highly scalable','Schema-less design','Weaker consistency (often eventual)','Great for big data'],2,'عيوب NoSQL: consistency أضعف (غالبًا eventual)، واستعلام محدود، ودعم ACID يختلف.'],
 ['Which is a strength of RELATIONAL databases?',['Strong consistency (ACID)','Flexible schema','Optimized for connections','Native graph traversal'],0,'Relational: strong consistency (ACID) + mature tools + powerful SQL.']
 ],
@@ -54,7 +54,7 @@ ch11:[
 ['Microsoft Azure uses which type of computation virtualization?',['Instruction set VM','Byte-code VM','Framework VM','Storage VM'],1,'Azure = Byte-code VM (Microsoft CLR VM).'],
 ['Which networking features belong to Amazon Web Services?',['Fixed 3-tier topology','Security groups and availability zones','Python handlers','SQL Data Services'],1,'AWS networking: declarative IP topology، security groups، availability zones.'],
 ['In which architecture do processors share the disks but each has its own memory?',['Shared nothing','Shared disk','Shared memory','Shared cache'],1,'Shared disk = ذاكرة خاصة لكل processor، والـ disks مشتركة.'],
-['True or False: Computing power is elastic only if the workload is parallelizable.',['True','False'],0,'صح. السلايد: computing power is elastic, but only if workload is parallelizable.'],
+['According to the slides, computing power in the cloud is elastic only if:',['The workload is parallelizable','The data is stored on paper','Only one machine is used','The database is shared-memory'],0,'السلايد: computing power is elastic, but only if workload is parallelizable.'],
 ['The need for self-managing, adaptive databases comes from which cloud challenge?',['Manageability','Data privacy','Query optimization','Cost associativity'],0,'Manageability: تدخّل بشري قليل وأحمال متقلّبة، فنحتاج databases تدير نفسها.'],
 ['In the framework for using cloud computing, the SaaS provider gets ___ from the cloud provider.',['Web applications','Utility computing','Paper reports','Private data centers'],1,'Cloud Provider → utility computing → SaaS Provider → web applications → SaaS User.']
 ],
@@ -62,7 +62,7 @@ ch12:[
 ['In the BI architecture, managers and executives use BPM strategies in which environment?',['Data warehouse environment','Business analytics environment','Performance and strategy','Data sources'],2,'Performance and Strategy: managers/executives + BPM strategies.'],
 ['Business users access and manipulate data in which environment?',['Business analytics environment','Data warehouse environment','Server hardware','Blockchain layer'],0,'Business Analytics Environment: business users → access, manipulation, results.'],
 ['What is named as the future component of the BI architecture?',['Paper reports','Intelligent systems','Fax machines','Spreadsheets'],1,'Future component: intelligent systems.'],
-['True or False: Implementing a BI system is quick, cheap and risk-free.',['True','False'],1,'غلط. السلايد: implementing BI is a lengthy, expensive, and risky project.'],
+['According to the slides, implementing a BI system is:',['Quick, cheap and risk-free','A lengthy, expensive and risky project','Only needed for top executives','Finished in one day'],1,'السلايد: implementing BI is a lengthy, expensive, and risky project.'],
 ['Ensuring the accuracy and consistency of data from diverse sources is which BI challenge?',['User adoption','Data quality','Integration complexity','Competitive advantage'],1,'Data Quality = دقة واتّساق البيانات من مصادر مختلفة.'],
 ['Which BI benefit comes from finding insights that competitors may overlook?',['Competitive advantage','Enhanced collaboration','Increased efficiency','User adoption'],0,'Competitive Advantage: insights ممكن المنافسين ما ينتبهون لها.'],
 ['Which of these is one of the major BI tool categories?',['Visualization','Blockchain mining','Network virtualization','MapReduce'],0,'الفئات: data management، reporting/status tracking، visualization، strategy & performance management، business analytics.']
