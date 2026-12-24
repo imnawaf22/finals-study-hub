@@ -125,7 +125,7 @@ const typing=()=>{const a=document.activeElement;return a&&H.contains(a)&&(a.tag
 function draw(force){if(H.hidden)return;if(!force&&typing()){pend=true;return}pend=false;const v=view(),y=scrollY,same=cur===v+location.hash;cur=v+location.hash;
   $h('#hv').innerHTML=nav(v)+(v==='subjects'?subjectsV():v==='focus'?focusV():todayV());if(same)scrollTo(0,y);paintTimer();const s=$h('#hsv');if(s)s.textContent=Save.text()}
 H.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!typing())draw()},50));
-function route(){setTimeout(paintMini,0);const on=!['#cs2103','#cs2103bank','#eng213','#linsum','#review','#cs2107','#engmid','#cs2107imp'].some(p=>location.hash===p||location.hash.startsWith(p+'-'));H.hidden=!on;if(on){const nv=view()+location.hash;if(cur.split('#')[0]!==nv.split('#')[0])scrollTo(0,0);cur='';draw(true)}}
+function route(){setTimeout(paintMini,0);const on=!['#cs2103','#cs2103bank','#eng213','#linsum','#review','#cs2107','#engmid','#cs2107imp','#cs2107wk'].some(p=>location.hash===p||location.hash.startsWith(p+'-'));H.hidden=!on;if(on){const nv=view()+location.hash;if(cur.split('#')[0]!==nv.split('#')[0])scrollTo(0,0);cur='';draw(true)}}
 addEventListener('hashchange',route);
 
 /* ---------- events ---------- */
