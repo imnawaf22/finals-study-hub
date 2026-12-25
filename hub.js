@@ -15,7 +15,7 @@ const Save=mkSave();let extra=[],owner=false,db=null;
 function subs(){const m=new Map(SUBS.map(s=>[s.id,{...s}]));for(const x of extra){const b=m.get(x.id);if(b){if(x.hide)m.delete(x.id);else m.set(x.id,{...b,...x,links:[...(b.links||[]),...(safe(x.url)?[['Open',x.url]]:[])]})}else if(!x.hide)m.set(x.id,{...x,color:COL[x.color]?x.color:'yellow',links:safe(x.url)?[['Open',x.url]]:[]})}
   return[...m.values()].filter(s=>isDay(s.date)).sort((a,b)=>(left(a.date)<0)-(left(b.date)<0)||a.date.localeCompare(b.date))}
 const ENGT={6:'Definition Paragraphs',7:'Cause and Effect',8:'Comparison and Contrast',9:'From Paragraph to Essay',10:'Opinion Essays'};
-const CARDS={
+const CARDS={cs2105:()=>(window.Q5S||[]).map(s=>({id:s.id,t:s.t,sub:'Question Bank',url:'#cs2105qb',tasks:[['q','حل أسئلة القسم ('+s.q.length+')','MCQ']]})),
  cs2103:()=>[...CH.map((c,i)=>({id:c.id,t:`${i+1}. ${c.t}`,sub:c.lec,url:'#cs2103-'+c.id,tasks:[['s','ذاكر الشرح والأمثلة','Study'],['q','حل كويز الشابتر','Quiz'],['b','حل أسئلة الشابتر في البنك','Bank','#cs2103bank-'+c.id],...(c.e?[['e','حل تمارين الدكتور','Exercises']]:[])]})),
    {id:'final',t:'Final Review',sub:'Revision 1, 2 & 3',url:'#cs2103bank-exam',tasks:[['m','اختبار تجريبي من 40 سؤال','Mock'],['w','راجع الأسئلة اللي غلطت فيها','Review','#cs2103bank']]},
    ...(typeof SCH!=='undefined'?SCH:[]).map(c=>({id:c.id,t:'Summary: '+c.t,sub:'Linear Summary (F)',url:'#linsum-'+c.id,tasks:[['s','ذاكر القسم وأمثلته','Study'],['q','حل كويز القسم','Quiz']]})),
@@ -125,7 +125,7 @@ const typing=()=>{const a=document.activeElement;return a&&H.contains(a)&&(a.tag
 function draw(force){if(H.hidden)return;if(!force&&typing()){pend=true;return}pend=false;const v=view(),y=scrollY,same=cur===v+location.hash;cur=v+location.hash;
   $h('#hv').innerHTML=nav(v)+(v==='subjects'?subjectsV():v==='focus'?focusV():todayV());if(same)scrollTo(0,y);paintTimer();const s=$h('#hsv');if(s)s.textContent=Save.text()}
 H.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!typing())draw()},50));
-function route(){setTimeout(paintMini,0);const on=!['#cs2103','#cs2103bank','#eng213','#linsum','#review','#cs2107','#engmid','#cs2107imp','#cs2107wk'].some(p=>location.hash===p||location.hash.startsWith(p+'-'));H.hidden=!on;if(on){const nv=view()+location.hash;if(cur.split('#')[0]!==nv.split('#')[0])scrollTo(0,0);cur='';draw(true)}}
+function route(){setTimeout(paintMini,0);const on=!['#cs2103','#cs2103bank','#eng213','#linsum','#review','#cs2107','#engmid','#cs2107imp','#cs2107wk','#cs2105qb'].some(p=>location.hash===p||location.hash.startsWith(p+'-'));H.hidden=!on;if(on){const nv=view()+location.hash;if(cur.split('#')[0]!==nv.split('#')[0])scrollTo(0,0);cur='';draw(true)}}
 addEventListener('hashchange',route);
 
 /* ---------- events ---------- */
