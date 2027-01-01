@@ -785,8 +785,8 @@ public class Main {
 }`,'What is the output?',['0','2','4','Compilation error'],2,'Box() calls this(2) → Box(2) calls this(2, 2) → w = 2, h = 2 → 2 × 2 = 4.','Box() يستدعي this(2) ← Box(2) يستدعي this(2, 2) ← w = 2 و h = 2 ← 4.'],
 ['c','','What does the keyword this refer to?',['The parent class','The current object','A static variable','The main method'],1,'this = the object on which the method or constructor is running.','this = الأوبجكت اللي الـ method شغّالة عليه.']])
 ]},
-{id:'oot',n:4,w:'Week 6 – 7',t:'OO Thinking, Class Relationships, Wrappers, Collections and Big Numbers',ar:'التفكير بالأوبجكتات، والعلاقات، والـ Wrappers، والـ Collections، والأرقام الكبيرة',c:'orange',
-one:['Think in objects (fields + behaviours), abstraction and encapsulation, the four class relationships (association, aggregation, composition, inheritance), wrapper classes with autoboxing, arrays vs ArrayList, the Collections framework (List, Set, Map), and BigInteger / BigDecimal.','نفكّر بالأوبجكتات (fields + behaviours)، والـ abstraction والـ encapsulation، والعلاقات الأربع (association و aggregation و composition و inheritance)، والـ wrapper classes مع الـ autoboxing، والفرق بين المصفوفة والـ ArrayList، والـ Collections (List و Set و Map)، و BigInteger و BigDecimal.'],
+{id:'oot',n:4,w:'Week 6',t:'OO Thinking, Class Relationships and Collections',ar:'التفكير بالأوبجكتات والعلاقات بين الكلاسات والـ Collections',c:'orange',
+one:['Think in objects (fields + behaviours), abstraction and encapsulation, the four class relationships (association, aggregation, composition, inheritance), arrays vs ArrayList, and the Collections framework (List, Set, Map).','نفكّر بالأوبجكتات (fields + behaviours)، والـ abstraction والـ encapsulation، والعلاقات الأربع (association و aggregation و composition و inheritance)، والفرق بين المصفوفة والـ ArrayList، والـ Collections (List و Set و Map).'],
 L:[
 S('think','Object-Oriented Thinking, Abstraction and Encapsulation',[
 ['Thinking in Objects',D('Object-Oriented Thinking','Designing software by modelling real-world entities as objects that have attributes (fields) and behaviours (methods).','نصمّم البرنامج بتمثيل الأشياء الحقيقية كأوبجكتات، لكل واحد attributes (fields) و behaviours (methods).')+T([Xi('Step','الخطوة'),Xi('Car example','مثال السيارة')],[[Xi('1. Identify classes (nouns)','١. حدّد الكلاسات (الأسماء)'),'Car, Engine, Driver'],[Xi('2. Define attributes (state)','٢. حدّد الـ attributes (الحالة)'),'model, color, year, speed, fuelLevel'],[Xi('3. Define methods (behaviour)','٣. حدّد الـ methods (السلوك)'),'start(), stop(), accelerate(), brake()'],[Xi('4. Establish relationships','٤. حدّد العلاقات'),Xi('a Driver drives a Car; a Car has an Engine','الـ Driver يسوق Car، والـ Car فيها Engine')]])+X('The <b>four OOP principles</b>: Encapsulation, Abstraction, Inheritance and Polymorphism. (Recursion is <b>not</b> one of them.) Benefits: models the real world naturally, reusability, modularity and easy maintenance.','<b>مبادئ الـ OOP الأربعة</b>: Encapsulation و Abstraction و Inheritance و Polymorphism. (الـ Recursion <b>مو</b> منها.) والفايدة: يمثّل الواقع بشكل طبيعي، وإعادة الاستخدام، والتقسيم، وسهولة الصيانة.')],
@@ -864,41 +864,6 @@ public class Main {
     }
 }`,'What is the output?',['CE','CECE','ECEC','CC'],1,'Each Car prints C and then creates its own Engine, which prints E. Two cars → CECE.','كل Car يطبع C وبعدين يصنع Engine خاصة فيه تطبع E. سيارتين ← CECE.'],
 ['c','','Which keyword shows an IS-A relationship between two classes?',['implements','new','extends','import'],2,'class Student extends Person means a Student is a Person.','class Student extends Person يعني Student is a Person.']]),
-S('wrap','Wrapper Classes, Autoboxing and Unboxing',[
-['Processing Primitive Data as Objects',D('Wrapper class','A class that wraps a primitive value inside an object.','كلاس يغلّف قيمة primitive داخل أوبجكت.')+T(['Primitive','Wrapper'],[['int','<b>Integer</b>'],['char','<b>Character</b>'],['double','Double'],['boolean','Boolean'],['long','Long'],['float','Float'],['byte','Byte'],['short','Short']])+L([Xi('Needed because collections (ArrayList, HashMap …) store <b>objects only</b>.','نحتاجها لأن الـ collections (ArrayList و HashMap …) تخزّن <b>أوبجكتات بس</b>.'),Xi('Useful methods: <code>Integer.parseInt("123")</code> → 123, <code>Double.toString(3.14)</code> → "3.14".','methods مفيدة: <code>Integer.parseInt("123")</code> ← 123، و <code>Double.toString(3.14)</code> ← "3.14".')])+CODE(J`
-Integer number = 10;          // autoboxing:  int → Integer
-int n = number;               // unboxing:    Integer → int
-
-ArrayList<Integer> list = new ArrayList<>();
-list.add(5);                  // 5 is autoboxed to Integer
-int first = list.get(0);      // unboxed back to int`)+T([Xi('Term','المصطلح'),Xi('Direction','الاتجاه')],[['<b>Autoboxing</b>','primitive → wrapper'],['<b>Unboxing</b>','wrapper → primitive']])+TRAP('ArrayList<int> is a compile error; write ArrayList<Integer>.','كتابة ArrayList<int> تطلع compile error، والصح ArrayList<Integer>.')]],
-[['o',J`
-public class Main {
-    public static void main(String[] args) {
-        int a = 10;
-        Integer b = a;
-        a = 20;
-        System.out.println(b);
-    }
-}`,'What is the output?',['10','20','null','Compilation error'],0,'b got its own Integer holding 10 (autoboxing). Changing a later does not change b.','b أخذ Integer خاص فيه قيمته 10، وتغيير a بعدين ما يأثّر عليه.'],
-['o',J`
-public class Main {
-    public static void main(String[] args) {
-        String s = "25";
-        int x = Integer.parseInt(s);
-        System.out.println(x + 5);
-        System.out.println(s + 5);
-    }
-}`,'What is the output?',['30 then 30','30 then 255','255 then 30','Compilation error'],1,'x is the number 25, so x + 5 = 30. s is still the text "25", so s + 5 joins text: "255".','x رقم 25 فـ x + 5 = 30. و s لسه نص "25" فـ s + 5 يلصق النص: "255".'],
-['e',J`
-import java.util.ArrayList;
-public class Main {
-    public static void main(String[] args) {
-        ArrayList<int> nums = new ArrayList<>();
-        nums.add(3);
-        System.out.println(nums);
-    }
-}`,'Find the error.',['Line 1: wrong import','Line 4: a generic type cannot be a primitive; use ArrayList<Integer>','Line 5: add() does not exist','No error; it prints [3]'],1,'Collections store objects only, so the type argument must be the wrapper Integer.','الـ collections تخزّن أوبجكتات بس، فلازم نكتب Integer.']]),
 S('coll','Arrays vs ArrayList and the Collections Framework',[
 ['Array vs Array of Objects vs ArrayList',T([Xi('Feature','الخاصية'),Xi('Array (primitive)','مصفوفة primitive'),Xi('Array of objects','مصفوفة أوبجكتات'),'ArrayList'],[[Xi('Stores','يخزّن'),Xi('primitive values','قيم primitive'),Xi('object references','عناوين أوبجكتات'),Xi('objects only','أوبجكتات بس')],[Xi('Size','الحجم'),Xi('fixed','ثابت'),Xi('fixed','ثابت'),Xi('<b>dynamic</b> (grows / shrinks)','<b>متغيّر</b> (يكبر ويصغر)')],['Methods',Xi('none (manual)','ما فيه'),Xi('none (manual)','ما فيه'),'add(), remove(), get(), size(), contains()'],[Xi('Flexibility','المرونة'),'Low','Low','High']])+CODE(J`
 import java.util.ArrayList;
@@ -959,7 +924,108 @@ public class Main {
         System.out.println(m.get("x") + m.get("y"));
     }
 }`,'What is the output?',['3','7','12','52'],1,'put("x", 5) replaces the old value of key x. get("x") = 5 and get("y") = 2; both are Integer, so 5 + 2 = 7.','put("x", 5) يبدّل القيمة القديمة، فـ get("x") = 5 و get("y") = 2، والاثنين أرقام فـ 7.'],
-['c','','What is the main advantage of ArrayList<String> over String[]?',['It is always faster','It can grow and shrink dynamically','It can store primitives directly','It uses less memory'],1,'An array has a fixed size; an ArrayList resizes itself.','المصفوفة حجمها ثابت، والـ ArrayList يتغيّر حجمه.']]),
+['c','','What is the main advantage of ArrayList<String> over String[]?',['It is always faster','It can grow and shrink dynamically','It can store primitives directly','It uses less memory'],1,'An array has a fixed size; an ArrayList resizes itself.','المصفوفة حجمها ثابت، والـ ArrayList يتغيّر حجمه.']])
+]},
+{id:'wb',n:5,w:'Week 7',t:'Designing Classes, Wrapper Classes and Big Numbers',ar:'تصميم الكلاس والـ Wrapper Classes والأرقام الكبيرة',c:'yellow',
+one:['Week 7 (Big Numbers part 2) designs a full class (the Course class), processes primitive data as objects with wrapper classes and autoboxing, and handles very large or very precise values with BigInteger and BigDecimal.','أسبوع 7 (Big Numbers part 2): نصمّم كلاس كامل (Course)، ونتعامل مع الـ primitive كأوبجكت بالـ wrapper classes والـ autoboxing، ونستخدم BigInteger و BigDecimal للأرقام الكبيرة جدًا أو الدقيقة.'],
+L:[
+S('course','Designing a Class: the Course Class',[
+['Class Design Checklist',X('When we design a class we decide: <b>1.</b> its name (a noun), <b>2.</b> its <b>private</b> fields (the data), <b>3.</b> a <b>constructor</b> that gives every field a starting value, <b>4.</b> <b>public</b> getters (and setters only when a change is allowed) and <b>5.</b> the behaviour methods. This is the same pattern the doctor uses in most exam code.','لما نصمّم كلاس نحدّد: <b>١.</b> اسمه (اسم شي)، <b>٢.</b> الـ fields نوعها <b>private</b> (البيانات)، <b>٣.</b> <b>constructor</b> يعطي كل field قيمة أولى، <b>٤.</b> getters نوعها <b>public</b> (و setters بس لو مسموح التغيير)، <b>٥.</b> الـ methods اللي تمثّل السلوك. وهذا نفس الأسلوب اللي يستخدمه الدكتور في أغلب أكواد الاختبار.')+CODE(J`
+class Course {
+    // private fields (attributes)
+    private String courseName;
+    private int credits;
+
+    // constructor initializes attributes
+    public Course(String name, int credits) {
+        this.courseName = name;
+        this.credits = credits;
+    }
+
+    // getter methods provide controlled access
+    public String getCourseName() { return courseName; }
+    public int getCredits() { return credits; }
+}`,'Course.java')+TIP('There is no setter here, so after the object is created its name and credits cannot be changed from outside: the data is protected (encapsulation).','ما فيه setter هنا، فبعد ما ننشئ الأوبجكت ما نقدر نغيّر الاسم والساعات من برّا: البيانات محمية (encapsulation).')],
+['Using the Course Class with Students',EX('What does this program print?','وش يطبع هالبرنامج؟',J`
+import java.util.ArrayList;
+
+class Course {
+    private String courseName;
+    private int credits;
+    private ArrayList<String> students = new ArrayList<>();
+    public Course(String name, int credits) { courseName = name; this.credits = credits; }
+    public void addStudent(String s) { students.add(s); }
+    public int getNumberOfStudents() { return students.size(); }
+    public String getCourseName() { return courseName; }
+}
+// main:
+Course c = new Course("CS2106", 3);
+c.addStudent("Ali");
+c.addStudent("Sara");
+c.addStudent("Omar");
+System.out.println(c.getCourseName() + ": " + c.getNumberOfStudents());`,'The constructor sets the name to CS2106. Three students are added to the ArrayList, so size() returns 3.','الـ constructor يخلّي الاسم CS2106، وننضيف 3 طلاب للـ ArrayList، فـ size() ترجّع 3.','CS2106: 3')+X('A Course <b>has</b> students (has-a). The students can exist without the course, so this is <b>aggregation</b>.','الـ Course <b>فيه</b> طلاب (has-a)، والطلاب يعيشون بدون الكورس، فهذي <b>aggregation</b>.')]],
+[['o',J`
+class Course {
+    private String name;
+    private int credits;
+    public Course(String name, int credits) { this.name = name; this.credits = credits; }
+    public int getCredits() { return credits; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Course[] plan = { new Course("CS2106", 3), new Course("CS2104", 3), new Course("ENG213", 2) };
+        int total = 0;
+        for (Course c : plan) total += c.getCredits();
+        System.out.println("Total credits: " + total);
+    }
+}`,'What is the output?',['Total credits: 8','Total credits: 332','Total credits: 3','Compilation error'],0,'3 + 3 + 2 = 8. total is an int, so the numbers are added before joining the text.','3 + 3 + 2 = 8. و total نوعه int فتنجمع الأرقام قبل ما تنلصق بالنص.'],
+['e',J`
+class Course {
+    private int credits;
+    public Course(int credits) { this.credits = credits; }
+}
+public class Main {
+    public static void main(String[] args) {
+        Course c = new Course(3);
+        System.out.println(c.credits);
+    }
+}`,'Find the error.',['Line 3: a constructor cannot use this','Line 8: credits has private access in Course; add a getter getCredits()','Line 7: new Course needs two arguments','No error; it prints 3'],1,'private fields can be read only inside their class. The fix is a public getter.','الـ private ينقرأ داخل كلاسه بس، والحل getter نوعه public.'],
+['c','','In a well-designed class, fields should normally be ____ and accessed through ____ methods.',['public / private','private / public','static / final','protected / static'],1,'Hide the data (private) and expose controlled access (public getters/setters).','نخفي البيانات (private) ونعطي وصول مضبوط بـ getters و setters نوعها public.']]),
+S('wrap','Wrapper Classes, Autoboxing and Unboxing',[
+['Processing Primitive Data as Objects',D('Wrapper class','A class that wraps a primitive value inside an object.','كلاس يغلّف قيمة primitive داخل أوبجكت.')+T(['Primitive','Wrapper'],[['int','<b>Integer</b>'],['char','<b>Character</b>'],['double','Double'],['boolean','Boolean'],['long','Long'],['float','Float'],['byte','Byte'],['short','Short']])+L([Xi('Needed because collections (ArrayList, HashMap …) store <b>objects only</b>.','نحتاجها لأن الـ collections (ArrayList و HashMap …) تخزّن <b>أوبجكتات بس</b>.'),Xi('Useful methods: <code>Integer.parseInt("123")</code> → 123, <code>Double.toString(3.14)</code> → "3.14".','methods مفيدة: <code>Integer.parseInt("123")</code> ← 123، و <code>Double.toString(3.14)</code> ← "3.14".')])+CODE(J`
+Integer number = 10;          // autoboxing:  int → Integer
+int n = number;               // unboxing:    Integer → int
+
+ArrayList<Integer> list = new ArrayList<>();
+list.add(5);                  // 5 is autoboxed to Integer
+int first = list.get(0);      // unboxed back to int`)+T([Xi('Term','المصطلح'),Xi('Direction','الاتجاه')],[['<b>Autoboxing</b>','primitive → wrapper'],['<b>Unboxing</b>','wrapper → primitive']])+TRAP('ArrayList<int> is a compile error; write ArrayList<Integer>.','كتابة ArrayList<int> تطلع compile error، والصح ArrayList<Integer>.')]],
+[['o',J`
+public class Main {
+    public static void main(String[] args) {
+        int a = 10;
+        Integer b = a;
+        a = 20;
+        System.out.println(b);
+    }
+}`,'What is the output?',['10','20','null','Compilation error'],0,'b got its own Integer holding 10 (autoboxing). Changing a later does not change b.','b أخذ Integer خاص فيه قيمته 10، وتغيير a بعدين ما يأثّر عليه.'],
+['o',J`
+public class Main {
+    public static void main(String[] args) {
+        String s = "25";
+        int x = Integer.parseInt(s);
+        System.out.println(x + 5);
+        System.out.println(s + 5);
+    }
+}`,'What is the output?',['30 then 30','30 then 255','255 then 30','Compilation error'],1,'x is the number 25, so x + 5 = 30. s is still the text "25", so s + 5 joins text: "255".','x رقم 25 فـ x + 5 = 30. و s لسه نص "25" فـ s + 5 يلصق النص: "255".'],
+['e',J`
+import java.util.ArrayList;
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<int> nums = new ArrayList<>();
+        nums.add(3);
+        System.out.println(nums);
+    }
+}`,'Find the error.',['Line 1: wrong import','Line 4: a generic type cannot be a primitive; use ArrayList<Integer>','Line 5: add() does not exist','No error; it prints [3]'],1,'Collections store objects only, so the type argument must be the wrapper Integer.','الـ collections تخزّن أوبجكتات بس، فلازم نكتب Integer.']]),
 S('big','Big Numbers: BigInteger and BigDecimal',[
 ['Beyond the Limits of int and long',T(['Type',Xi('Size','الحجم'),Xi('Max value','أكبر قيمة')],[['int','32-bit','2,147,483,647'],['long','64-bit','9,223,372,036,854,775,807']])+X('For larger or more precise values use <b>BigInteger</b> (integers of any size) and <b>BigDecimal</b> (exact decimals, e.g. money) from the <code>java.math</code> package. They are objects: use methods <code>add</code>, <code>subtract</code>, <code>multiply</code>, <code>divide</code> instead of + − × ÷.','للأرقام الأكبر أو الأدق نستخدم <b>BigInteger</b> (أرقام صحيحة بأي حجم) و <b>BigDecimal</b> (كسور دقيقة مثل الفلوس) من package <code>java.math</code>. هي أوبجكتات فنستخدم <code>add</code> و <code>subtract</code> و <code>multiply</code> و <code>divide</code> بدل + − × ÷.')+CODE(J`
 import java.math.BigInteger;
@@ -993,7 +1059,7 @@ public class Main {
     }
 }`,'What happens?',['It prints 105','It prints 1005','Compilation error in line 6: the + operator is not defined for BigInteger + BigInteger','Runtime error'],2,'BigInteger is an object; use a.add(b). The + operator works on objects only when one side is a String.','BigInteger أوبجكت، فنستخدم a.add(b). علامة + ما تشتغل مع الأوبجكتات إلا لو واحد منهم String.']])
 ]},
-{id:'inh',n:5,w:'Week 8',t:'Inheritance: Superclass and Subclass',ar:'الوراثة: Superclass و Subclass',c:'green',
+{id:'inh',n:6,w:'Week 8',t:'Inheritance: Superclass and Subclass',ar:'الوراثة: Superclass و Subclass',c:'green',
 one:['A subclass gets the fields and methods of its superclass with extends (IS-A). We study super, constructor chaining, access modifiers in inheritance, overriding vs overloading, final classes and methods, and the Object class.','الـ subclass ياخذ fields و methods الـ superclass بـ extends (علاقة IS-A). ندرس super، وترتيب تشغيل الـ constructors، والـ modifiers مع الوراثة، والفرق بين overriding و overloading، والـ final، وكلاس Object.'],
 L:[
 S('basic','What is Inheritance?',[
@@ -1291,7 +1357,7 @@ public class Main {
     }
 }`,'What is the output?',['Pet:Mimi then My Pet:Mimi','Mimi then My Mimi','Pet@1b6d3586 then My Pet@1b6d3586','Compilation error'],0,'println(p) and string joining both call toString() automatically.','println(p) ولصق النص الاثنين يستدعون toString() تلقائيًا.']])
 ]},
-{id:'poly',n:6,w:'Week 9',t:'Polymorphism, Dynamic Binding, Casting and equals()',ar:'تعدّد الأشكال والربط الديناميكي والـ Casting و equals()',c:'pink',
+{id:'poly',n:7,w:'Week 9',t:'Polymorphism, Dynamic Binding, Casting and equals()',ar:'تعدّد الأشكال والربط الديناميكي والـ Casting و equals()',c:'pink',
 one:['Polymorphism lets a parent reference hold any child object, and the overridden method of the real object runs (dynamic binding). We also study static binding, upcasting, downcasting, instanceof, ClassCastException and overriding equals().','الـ polymorphism يخلّي reference من نوع الأب يمسك أي أوبجكت ابن، والـ method اللي تشتغل هي حقت الأوبجكت الحقيقي (dynamic binding). وندرس الـ static binding، والـ upcasting والـ downcasting، و instanceof، و ClassCastException، و override لـ equals().'],
 L:[
 S('poly','What is Polymorphism?',[
@@ -1464,8 +1530,8 @@ public class Main {
 }`,'What is the output?',['true true false','false true false','false false false','false true true'],1,'a and b are different objects (== false) with the same isbn (equals true). c has another isbn (false).','a و b أوبجكتين مختلفين (== false) بنفس الـ isbn (equals true)، و c الـ isbn حقه مختلف (false).'],
 ['c','','What does the default equals() method of the Object class compare?',['The field values','The class names','The memory addresses (references)','It always returns true'],2,'Object.equals() is the same as ==.','Object.equals() نفس ==.']])
 ]},
-{id:'abs',n:7,w:'Week 10 – 11',t:'Abstract Classes and Interfaces',ar:'الـ Abstract Classes والـ Interfaces',c:'red',
-one:['An abstract class is an incomplete class that cannot be instantiated; it can mix abstract and concrete methods. An interface is a pure contract (what a class can do). A class extends one class but can implement many interfaces. We also study the Number and Calendar case studies.','الـ abstract class كلاس ناقص ما نقدر نسوي منه new، وفيه methods abstract وعادية. والـ interface عقد (وش يقدر الكلاس يسوي). الكلاس يورث كلاس واحد بس يطبّق أكثر من interface. وندرس مثال Number و Calendar.'],
+{id:'abs',n:8,w:'Week 10',t:'Abstract Classes, the Number Class and the Calendar Class',ar:'الـ Abstract Classes ومثال Number و Calendar',c:'red',
+one:['An abstract class is an incomplete class that cannot be instantiated; it can mix abstract and concrete methods, and every concrete subclass must implement its abstract methods. Case studies: the abstract Number class and Calendar / GregorianCalendar.','الـ abstract class كلاس ناقص ما نقدر نسوي منه new، وفيه methods abstract وعادية، وأي ابن عادي لازم ينفّذ الـ abstract methods. والأمثلة: كلاس Number الـ abstract، و Calendar و GregorianCalendar.'],
 L:[
 S('abs','Abstract Classes and Abstract Methods',[
 ['What is an Abstract Class?',D('Abstract class','A class declared with the keyword abstract. It cannot be instantiated and is used as a base (parent) for other classes.','كلاس نكتب قبله abstract، ما نقدر نسوي منه أوبجكت بـ new، ونستخدمه أب لكلاسات ثانية.')+D('Abstract method','A method with no body (only a signature ending with ;). Every concrete subclass must override it.','method بدون جسم (بس التوقيع وينتهي بـ ;)، وأي subclass عادي لازم يسوي لها override.')+CODE(J`
@@ -1569,7 +1635,11 @@ public class Main {
         System.out.println(n.intValue() + n.doubleValue());
     }
 }`,'What is the output?',['18.5','19.0','18','Compilation error'],0,'intValue() cuts 9.5 to 9 (no rounding) and doubleValue() is 9.5 → 9 + 9.5 = 18.5.','intValue() يقص 9.5 إلى 9 (بدون تقريب)، و doubleValue() = 9.5 ← 9 + 9.5 = 18.5.'],
-['c','','Which method is NOT defined in the abstract class Number?',['intValue()','doubleValue()','compareTo()','longValue()'],2,'compareTo() comes from Comparable.','compareTo() من Comparable.']]),
+['c','','Which method is NOT defined in the abstract class Number?',['intValue()','doubleValue()','compareTo()','longValue()'],2,'compareTo() comes from Comparable.','compareTo() من Comparable.']])
+]},
+{id:'ifc',n:9,w:'Week 11',t:'Interfaces, and When to Use an Interface or an Abstract Class',ar:'الـ Interfaces، ومتى نستخدم Interface أو Abstract Class',c:'teal',
+one:['An interface is a pure contract of what a class can do: its methods are public abstract and its variables are public static final. A class extends one class but can implement many interfaces. We compare interfaces with abstract classes and combine both.','الـ interface عقد «وش يقدر الكلاس يسوي»: الـ methods فيه public abstract والمتغيّرات public static final. الكلاس يورث كلاس واحد بس يطبّق أكثر من interface. ونقارن بين الـ interface والـ abstract class ونستخدمهم مع بعض.'],
+L:[
 S('intf','Interfaces',[
 ['What is an Interface?',D('Interface','A reference type that defines a set of methods a class must implement: a contract of what a class can do. It is written with the keyword interface and used with implements.','نوع يحدّد مجموعة methods لازم الكلاس ينفّذها: عقد «وش يقدر يسوي». نكتبه بـ interface ونستخدمه بـ implements.')+T([Xi('Inside an interface','داخل الـ interface'),Xi('Automatically','تلقائيًا يكون')],[[Xi('methods (without body)','الـ methods (بدون جسم)'),'<b>public abstract</b>'],[Xi('variables','المتغيّرات'),Xi('<b>public static final</b> (constants, must be initialised)','<b>public static final</b> (ثوابت ولازم نعطيها قيمة)')],[Xi('constructors','constructors'),Xi('<b>not allowed</b>','<b>ممنوع</b>')],[Xi('default methods (Java 8+)','default methods'),Xi('have a body; a class may override them','لها جسم، والكلاس يقدر يعدّلها')],[Xi('objects','أوبجكت'),Xi('<code>new MyInterface()</code> is an error','<code>new MyInterface()</code> خطأ')]])+CODE(J`
 interface Raceable {
@@ -1702,7 +1772,7 @@ public class Main {
 ['c','','Which statement is TRUE?',['An interface can have a constructor','An abstract class can implement an interface without implementing its methods','A class can extend two abstract classes','Interface variables can be changed by the implementing class'],1,'An abstract class may leave interface methods unimplemented; its concrete subclasses must implement them.','الـ abstract class يقدر يخلّي methods الـ interface بدون تنفيذ، والأبناء العاديين لازم ينفّذونها.'],
 ['c','','A Bird, an Airplane and a Superhero are unrelated but can all fly(). The best design is:',['Make them extend one abstract class Flyer','Create an interface Flyable that each class implements','Make Airplane extend Bird','Copy fly() into each class without any type'],1,'Unrelated classes sharing one capability → an interface (can-do).','كلاسات ما بينها علاقة وتشترك في قدرة ← interface.']])
 ]},
-{id:'uml',n:8,w:'Week 12',t:'UML: Unified Modeling Language',ar:'الـ UML: لغة النمذجة الموحّدة',c:'indigo',
+{id:'uml',n:10,w:'Week 12',t:'UML: Unified Modeling Language',ar:'الـ UML: لغة النمذجة الموحّدة',c:'indigo',
 one:['UML is a standard graphical language to specify, visualise, construct and document a software system. The five common diagrams: use case, class, sequence, collaboration and state. For the exam, know the symbols: actor, boundary, include and extend; + − #; multiplicity; the hollow triangle (generalization), the filled diamond (composition) and the hollow diamond (aggregation).','الـ UML لغة رسومية عالمية نوصف ونرسم ونوثّق فيها النظام. أشهر خمس رسومات: use case و class و sequence و collaboration و state. وللاختبار احفظ الرموز: actor و boundary و include و extend، و + − #، والـ multiplicity، والمثلث الفاضي (generalization)، والمعيّن المعبّى (composition)، والمعيّن الفاضي (aggregation).'],
 L:[
 S('intro','What is UML and Why We Use It',[
@@ -3176,7 +3246,7 @@ const COL={blue:['#dcecfb','#17508f','#3f8fd6'],purple:['#ebe3fb','#51319c','#8a
 const cv=c=>{const[a,b,d]=COL[c]||COL.gray;return `--bg:${a};--fg:${b};--bar:${d}`},doc=id=>Save.d[id]||{},bar=p=>`<div class="meter" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" aria-label="التقدم"><i style="width:${p}%"></i></div>`;
 const LT='ABCD',KD={o:['o','What is the output?','وش الناتج؟'],e:['e','Find the error','وين الخطأ؟'],c:['c','Concept','مفهوم'],f:['c','Fill the blank','عبّ الفراغ']};
 function perm(key,n){let h=2166136261;for(const ch of key){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}const p=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=Math.imul(h^(h>>>13),1103515245)+12345>>>0;const j=h%(i+1);[p[i],p[j]]=[p[j],p[i]]}return p}
-const tid=c=>'cs2106:c'+c.id,nq=c=>c.L.reduce((a,l)=>a+l.q.length,0),SH={cls:'Ch 1: Classes',mem:'Ch 2: Memory & static',arr:'Ch 3: Arrays & this',oot:'Ch 4: Relationships',inh:'Ch 5: Inheritance',poly:'Ch 6: Polymorphism',abs:'Ch 7: Abstract & Interface',uml:'Ch 8: UML'};
+const tid=c=>'cs2106:c'+c.id,nq=c=>c.L.reduce((a,l)=>a+l.q.length,0),SH={cls:'Ch 1: Classes',mem:'Ch 2: Memory & static',arr:'Ch 3: Arrays & this',oot:'Ch 4: OO Thinking',wb:'Ch 5: Wrappers & Big Numbers',inh:'Ch 6: Inheritance',poly:'Ch 7: Polymorphism',abs:'Ch 8: Abstract Classes',ifc:'Ch 9: Interfaces',uml:'Ch 10: UML'};
 let SHOW=false,BSHOW=false,LANG='ar',ALL={};const SI={};try{SHOW=localStorage.getItem('fs:c6show')==='1';BSHOW=localStorage.getItem('fs:c6bshow')==='1';LANG=localStorage.getItem('fs:c6lang')==='en'?'en':'ar'}catch(e){}
 const steps=(en,ar)=>{const o=s=>`<ol>${String(s).split('|').map(x=>`<li>${x}</li>`).join('')}</ol>`;return `<div class="le">${o(en)}</div><div class="la">${o(ar)}</div>`};
 /* z: [kind, code, question, options, correct, expEN, expAR, fin?]  bank=1 → explanation is steps */
